@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人身体运动饮食分析报告</title>
+<style>
+:root{
+  --bg:#FAFAF7;--surface:#FFFFFF;--text:#1A1A1A;--sec:#6B7B6E;--mut:#A0A0A0;
+  --border:#E8E8E2;--accent:#2D6A4F;--warm:#C97B5C;--warn:#B7791F;
+  --risk:#C53030;--success:#2F855A;--info:#3B6E8F;
+  --serif:Georgia,"Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:15px}
+button{font-family:inherit}
+.tnum{font-variant-numeric:tabular-nums;font-weight:500}
+
+/* Header */
+.app-header{position:sticky;top:0;z-index:50;background:rgba(250,250,247,0.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.app-header-inner{max-width:1180px;margin:0 auto;padding:14px 22px 0}
+.app-title{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--text)}
+.app-subtitle{font-size:11.5px;color:var(--sec);margin-top:3px;letter-spacing:0.04em}
+.tab-bar{display:flex;margin-top:14px;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-btn{background:none;border:none;padding:10px 20px;font-size:14px;font-weight:500;color:var(--sec);cursor:pointer;border-bottom:2px solid transparent;transition:all .18s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Layout */
+.container{max-width:1180px;margin:0 auto;padding:30px 22px 100px}
+.tab-content{display:none}.tab-content.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+.card-tight{padding:16px 20px}
+.card h3{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px}
+
+/* Section */
+.section{margin-bottom:46px;page-break-before:auto}
+.section.print-break{page-break-before:always}
+.section-num{font-family:var(--serif);font-size:11.5px;color:var(--accent);letter-spacing:0.14em;margin-bottom:6px;font-weight:400}
+.section-title{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--text);margin-bottom:8px;letter-spacing:-0.01em;line-height:1.25}
+.section-sub{font-size:13.5px;color:var(--sec);margin-bottom:18px;line-height:1.7;max-width:680px}
+
+/* Module heading (manual) */
+.module{margin-bottom:36px}
+.module-num{display:inline-block;font-family:var(--serif);font-size:11px;color:var(--accent);letter-spacing:0.14em;border:1px solid var(--accent);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.module-title{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--text);margin-bottom:6px;letter-spacing:-0.01em}
+.module-sub{font-size:13px;color:var(--sec);margin-bottom:14px}
+
+/* Metric cards */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.metric-val{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--warm);line-height:1.1;font-variant-numeric:tabular-nums}
+.metric-val.green{color:var(--accent)}
+.metric-val.risk{color:var(--risk)}
+.metric-label{font-size:11.5px;color:var(--sec);margin-top:6px;letter-spacing:0.03em}
+
+/* Pills */
+.pill{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:500;letter-spacing:0.02em;line-height:1.5}
+.pill-green{background:#E6EFE9;color:var(--accent)}
+.pill-warm{background:#F6E8E0;color:var(--warm)}
+.pill-warn{background:#FAEFD9;color:var(--warn)}
+.pill-risk{background:#F8E2E2;color:var(--risk)}
+.pill-success{background:#E2EFE5;color:var(--success)}
+.pill-info{background:#E2ECF3;color:var(--info)}
+.pill-gray{background:#EFEEE8;color:var(--sec)}
+
+/* Tables */
+table.comp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.comp th,table.comp td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border)}
+table.comp thead th{background:#F6F5EF;font-weight:600;color:var(--text);font-size:12.5px;letter-spacing:0.02em}
+table.comp tbody tr:last-child td{border-bottom:none}
+table.comp td.num{font-variant-numeric:tabular-nums}
+table.comp .col-label{color:var(--sec);font-weight:500}
+.row-m td{background:#F4F9F6}
+.row-c td{background:#F1F0F7}
+
+/* Risk matrix */
+.risk-row{display:grid;grid-template-columns:1.5fr 0.8fr 0.8fr 2fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13.5px}
+.risk-row:last-child{border-bottom:none}
+.risk-name{font-weight:500;color:var(--text)}
+.risk-strat{color:var(--sec);font-size:13px;line-height:1.6}
+.dot-bar{display:inline-flex;gap:3px;align-items:center}
+.dot-bar .d{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.dot-bar .d.on{background:var(--warm)}
+
+/* Macro bar */
+.macro-bar{display:flex;border-radius:6px;overflow:hidden;height:18px;margin:10px 0 6px}
+.macro-bar .p{background:var(--accent);flex:0 0 30%}
+.macro-bar .f{background:var(--warm);flex:0 0 30%}
+.macro-bar .c{background:#7A8FA8;flex:0 0 40%}
+.macro-legend{display:flex;gap:18px;font-size:12px;color:var(--sec);flex-wrap:wrap}
+.macro-legend .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+/* Week grid */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 4px}
+.day-cell{border-radius:10px;padding:12px 8px;text-align:center;border:1px solid var(--border);background:var(--surface);min-height:90px}
+.day-cell.today{outline:2px solid var(--warm);outline-offset:-1px}
+.day-cell .dl{font-size:11px;color:var(--sec);margin-bottom:4px;letter-spacing:0.04em}
+.day-cell .dt{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
+.day-cell .ds{font-size:11px;color:var(--sec);line-height:1.3}
+.dc-upper{background:#F1F0F7}.dc-upper .dt{color:#3C3489}
+.dc-lower{background:#E6EFE9}.dc-lower .dt{color:var(--accent)}
+.dc-ellip{background:#E2ECF3}.dc-ellip .dt{color:#0C447C}
+.dc-rest{background:#F4F3EE}.dc-rest .dt{color:var(--sec)}
+
+/* Training step lists */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.step:last-child{border-bottom:none}
+.step-n{min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;flex-shrink:0;margin-top:1px;background:#EFEEE8;color:var(--sec)}
+.step-n.s-upper{background:#EEEDFE;color:#3C3489}
+.step-n.s-lower{background:#E1F5EE;color:var(--accent)}
+.step-n.s-amber{background:#FAEEDA;color:var(--warn)}
+.step-n.s-green{background:#EAF3DE;color:var(--success)}
+.step-n.s-blue{background:#E6F1FB;color:#0C447C}
+.step-b{flex:1}
+.step-t{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px}
+.step-s{font-size:12.5px;color:var(--sec);line-height:1.6}
+.tag-w{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:6px;background:#EFEEE8;color:var(--sec);margin-left:5px;font-weight:500;vertical-align:middle}
+
+/* Meal list */
+.meal{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.meal:last-child{border-bottom:none}
+.meal-t{font-size:12px;color:var(--sec);min-width:62px;padding-top:2px;flex-shrink:0;line-height:1.5}
+.meal-c{flex:1}
+.meal-n{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px;line-height:1.5}
+.meal-d{font-size:12.5px;color:var(--sec);line-height:1.6}
+.kcal-tag{display:inline-block;font-size:11px;background:#EFEEE8;color:var(--sec);padding:1px 7px;border-radius:5px;margin-left:5px;vertical-align:middle}
+.diff-m{color:var(--accent)}
+.diff-c{color:#3C3489}
+
+/* Timeline */
+.timeline{position:relative;padding-left:24px;margin:14px 0}
+.timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--border)}
+.tl-item{position:relative;padding:0 0 22px 0}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-22px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl-item.warm::before{border-color:var(--warm)}
+.tl-when{font-family:var(--serif);font-size:13px;color:var(--warm);font-weight:500;margin-bottom:2px}
+.tl-what{font-size:13.5px;color:var(--text);line-height:1.6}
+
+/* Progress bar */
+.pbar{width:100%;height:8px;background:#EFEEE8;border-radius:999px;overflow:hidden}
+.pbar .pb-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+
+/* Phase timeline */
+.phase-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.phase-bar .seg{flex:1}
+.ph-menstrual{background:var(--risk);flex:5}
+.ph-follicular{background:var(--accent);flex:9}
+.ph-ovulation{background:var(--warm);flex:7}
+.ph-luteal{background:var(--warn);flex:7}
+.phase-legend{display:flex;gap:14px;font-size:11px;color:var(--sec);flex-wrap:wrap;margin-top:6px}
+.phase-legend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* Rule list */
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.rule:last-child{border-bottom:none}
+.rule-n{min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.rule-t{font-size:13.5px;line-height:1.65;color:var(--text)}
+.rule-t strong{color:var(--text);font-weight:600}
+
+/* Forms */
+.form-group{margin-bottom:18px}
+.form-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;display:block}
+.form-hint{font-size:12px;color:var(--sec);margin-top:4px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.input,.select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--surface);color:var(--text);transition:border-color .15s}
+.input:focus,.select:focus{outline:none;border-color:var(--accent)}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap}
+.toggle{padding:8px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--sec);font-size:13px;cursor:pointer;transition:all .15s;min-height:38px;display:inline-flex;align-items:center}
+.toggle:hover{border-color:var(--sec)}
+.toggle.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toggle.active.warm{background:var(--warm);border-color:var(--warm)}
+.toggle.active.warn{background:var(--warn);border-color:var(--warn)}
+.toggle.active.risk{background:var(--risk);border-color:var(--risk)}
+.energy-dots{display:flex;gap:10px;align-items:center}
+.energy-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.energy-dot.active{background:var(--warm);border-color:var(--warm);color:#fff}
+.slider-wrap{display:flex;align-items:center;gap:14px}
+.slider{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:999px;background:#EFEEE8;outline:none}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--warm);cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--warm);cursor:pointer;border:2px solid #fff}
+.slider-val{font-family:var(--serif);font-size:18px;color:var(--warm);min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 22px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;min-height:44px}
+.btn:hover{border-color:var(--sec)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#256051;border-color:#256051}
+.btn-warm{background:var(--warm);color:#fff;border-color:var(--warm)}
+.btn-ghost{background:transparent}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,0.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-overlay.show{display:flex;animation:fade .2s}
+.modal{background:var(--surface);border-radius:16px;padding:30px 30px 24px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
+.modal h2{font-family:var(--serif);font-size:23px;font-weight:400;margin-bottom:6px;letter-spacing:-0.01em}
+.modal p.sub{font-size:13px;color:var(--sec);margin-bottom:22px;line-height:1.6}
+.modal .actions{display:flex;gap:10px;margin-top:22px}
+
+/* Analysis result */
+.analysis-section{margin-bottom:22px}
+.analysis-section h4{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:0.06em;margin-bottom:10px;text-transform:uppercase}
+.analysis-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;line-height:1.55;align-items:flex-start}
+.analysis-item:last-child{border-bottom:none}
+.ai-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;font-weight:600}
+.ai-success{background:#E2EFE5;color:var(--success)}
+.ai-warn{background:#FAEFD9;color:var(--warn)}
+.ai-risk{background:#F8E2E2;color:var(--risk)}
+.ai-info{background:#E2ECF3;color:var(--info)}
+.ai-msg{flex:1;color:var(--text)}
+.ai-msg .sec-text{color:var(--sec);font-size:12.5px}
+.suggestion-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;line-height:1.55;align-items:flex-start}
+.suggestion-item:last-child{border-bottom:none}
+.sg-prio{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;flex-shrink:0;margin-top:2px;letter-spacing:0.04em}
+.sg-high{background:#F8E2E2;color:var(--risk)}
+.sg-normal{background:#EFEEE8;color:var(--sec)}
+.sg-msg{flex:1;color:var(--text)}
+
+/* Dashboard */
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.dash-metric{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.dash-metric .label{font-size:11.5px;color:var(--sec);letter-spacing:0.04em;margin-bottom:8px}
+.dash-metric .value{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--warm);font-variant-numeric:tabular-nums;line-height:1.1}
+.dash-metric .value.green{color:var(--accent)}
+.dash-metric .value.muted{color:var(--sec)}
+.dash-metric .sub{font-size:11.5px;color:var(--sec);margin-top:5px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.chart-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.chart-sub{font-size:12px;color:var(--sec);margin-bottom:14px}
+.chart-empty{padding:30px 0;text-align:center;color:var(--mut);font-size:13px}
+
+/* Heatmap */
+.heatmap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px;max-width:420px}
+.heatmap-dow{font-size:10.5px;color:var(--sec);text-align:center;padding-bottom:4px}
+.heatmap-cell{aspect-ratio:1;border-radius:5px;background:#F4F3EE;border:1px solid #ECECE6;min-height:24px;cursor:default;transition:transform .1s}
+.heatmap-cell:hover{transform:scale(1.15);z-index:2}
+.heatmap-cell.empty{background:transparent;border:none}
+.heatmap-cell.no-data{background:#F4F3EE}
+.heatmap-cell.rest-planned{background:#ECECE6}
+.heatmap-cell.rest-done{background:#D5E5DC}
+.heatmap-cell.missed{background:#F4F3EE;border:1.5px dashed var(--risk)}
+.heatmap-cell.trained-upper{background:#C7C3E8}
+.heatmap-cell.trained-lower{background:#A8D2BC}
+.heatmap-cell.trained-ellip{background:#A8C8DE}
+.heatmap-legend{display:flex;gap:14px;font-size:11px;color:var(--sec);flex-wrap:wrap;margin-top:10px}
+.heatmap-legend span{display:inline-flex;align-items:center;gap:5px}
+.heatmap-legend .sw{width:11px;height:11px;border-radius:3px}
+
+/* Misc */
+.divider{border:none;border-top:1px solid var(--border);margin:22px 0}
+.note{background:#F6F5EF;border-radius:10px;padding:14px 16px;font-size:13px;color:var(--sec);line-height:1.7;margin:12px 0}
+.note strong{color:var(--text);font-weight:600}
+.callout{border-left:3px solid var(--warm);background:#FBF6F2;padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px;color:var(--text);line-height:1.7}
+.callout.green{border-color:var(--accent);background:#F2F8F4}
+.callout.warn{border-color:var(--warn);background:#FBF7EC}
+.callout.risk{border-color:var(--risk);background:#FAEFEF}
+.compare-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;vertical-align:middle;margin-right:5px}
+.ct-m{background:#E6EFE9;color:var(--accent)}
+.ct-c{background:#F1F0F7;color:#3C3489}
+.today-badge{display:inline-block;background:var(--warm);color:#fff;font-size:10.5px;padding:2px 8px;border-radius:999px;margin-left:8px;font-weight:600;letter-spacing:0.04em;vertical-align:middle}
+
+/* Responsive */
+@media(min-width:880px){
+  .metrics-4{grid-template-columns:repeat(4,1fr)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .dash-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:879px){
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:639px){
+  body{font-size:14.5px}
+  .app-title{font-size:18px}
+  .container{padding:22px 14px 80px}
+  .card{padding:18px 16px}
+  .section-title{font-size:22px}
+  .metrics,.metrics-4{grid-template-columns:repeat(2,1fr);gap:10px}
+  .metric{padding:14px 14px}
+  .metric-val{font-size:22px}
+  .field-row{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:repeat(7,1fr);gap:4px}
+  .day-cell{padding:8px 4px;min-height:78px}
+  .day-cell .dt{font-size:11.5px}
+  .day-cell .ds{font-size:10px}
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .toggle{min-height:44px;padding:10px 16px}
+  .btn{min-height:44px;padding:13px 22px;width:100%}
+  .modal{padding:24px 22px 20px}
+  .risk-row{grid-template-columns:1fr;gap:4px}
+  .risk-row>div{font-size:13px}
+  table.comp{font-size:12.5px}
+  table.comp th,table.comp td{padding:8px 8px}
+}
+
+/* Print */
+@media print{
+  .app-header,.tab-bar,.no-print{display:none !important}
+  body{background:#fff;font-size:11.5px}
+  .container{max-width:100%;padding:0}
+  .tab-content{display:block !important}
+  #tab-tracker{display:none !important}
+  .section,.module{page-break-before:always;break-before:page}
+  .section:first-child,.module:first-child{page-break-before:auto}
+  .card{break-inside:avoid;box-shadow:none}
+  .callout,.note{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="app-title">你的身体分析报告</div>
+    <div class="app-subtitle">24F · 164cm · 54–56kg · 目标 50kg · 居家训练</div>
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn" data-tab="report" role="tab">分析报告</button>
+      <button class="tab-btn" data-tab="manual" role="tab">执行手册</button>
+      <button class="tab-btn active" data-tab="tracker" role="tab">每日打卡</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ============ TAB 1 · 分析报告 ============ -->
+  <section class="tab-content" id="tab-report">
+
+    <!-- 01 -->
+    <div class="section">
+      <div class="section-num">01 / 08</div>
+      <h2 class="section-title">个人画像与基线数据</h2>
+      <p class="section-sub">先建立对你身体的客观认知。所有方案都基于这一组真实数字推导，而非拍脑袋决定。</p>
+
+      <div class="card">
+        <div class="metrics metrics-4">
+          <div class="metric"><div class="metric-val green">24</div><div class="metric-label">年龄（岁）</div></div>
+          <div class="metric"><div class="metric-val green">164</div><div class="metric-label">身高（cm）</div></div>
+          <div class="metric"><div class="metric-val">54–56</div><div class="metric-label">当前体重（kg）</div></div>
+          <div class="metric"><div class="metric-val">50</div><div class="metric-label">目标体重（kg）</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:18px 0 10px;letter-spacing:0.04em">BMI 双值对比</h3>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val green">20.1–20.8</div><div class="metric-label">当前 BMI（正常范围 18.5–24.9）</div></div>
+        <div class="metric"><div class="metric-val risk">18.6</div><div class="metric-label">目标 50kg 时 BMI（偏低边缘）</div></div>
+      </div>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:18px 0 10px;letter-spacing:0.04em">TDEE 构成估算</h3>
+      <div class="card card-tight">
+        <table class="comp">
+          <tbody>
+            <tr><td class="col-label">基础代谢 BMR</td><td class="num">≈ 1294 kcal</td><td style="color:var(--sec);font-size:12px">Mifflin-St Jeor 公式</td></tr>
+            <tr><td class="col-label">日常活动</td><td class="num">≈ 155 kcal</td><td style="color:var(--sec);font-size:12px">久站工作 + 居家</td></tr>
+            <tr><td class="col-label">训练消耗</td><td class="num">≈ 100 kcal</td><td style="color:var(--sec);font-size:12px">每日平均（含休息日摊销）</td></tr>
+            <tr><td class="col-label" style="color:var(--accent);font-weight:600">TDEE 合计</td><td class="num" style="color:var(--accent);font-weight:600">≈ 1550 kcal</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="section">
+      <div class="section-num">02 / 08</div>
+      <h2 class="section-title">健康风险评估矩阵</h2>
+      <p class="section-sub">4 项风险按「严重度 × 可干预度」打分。优先处理高严重度且高可干预度的项目——投入产出比最高。</p>
+
+      <div class="card">
+        <div class="risk-row" style="border-bottom:2px solid var(--border);padding-bottom:8px;font-size:11px;color:var(--sec);letter-spacing:0.05em;font-weight:600">
+          <div>风险项</div><div>严重度</div><div>可干预度</div><div>缓解策略</div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-name">腿脚负担（久站）<span class="pill pill-warn" style="margin-left:6px">中</span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d"></span></span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d on"></span></span></div>
+          <div class="risk-strat">训练以坐 / 半坐 / 支撑站立为主，避免单腿动作与深蹲到底的大负重</div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-name">痛经<span class="pill pill-risk" style="margin-left:6px">高</span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d on"></span></span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d"></span></span></div>
+          <div class="risk-strat">经前 2 天 + 经期前 3 天降强度，热量不削减</div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-name">睡眠不足（凌晨才睡）<span class="pill pill-risk" style="margin-left:6px">高</span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d on"></span></span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d on"></span></span></div>
+          <div class="risk-strat">23:30 前上床，手机远离床头</div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-name">HPP 苹果汁（夜间 80–120 kcal）<span class="pill pill-warn" style="margin-left:6px">低</span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d"></span><span class="d"></span></span></div>
+          <div><span class="dot-bar"><span class="d on"></span><span class="d on"></span><span class="d on"></span></span></div>
+          <div class="risk-strat">换茉莉花茶，或 1:3 兑饮过渡</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="section">
+      <div class="section-num">03 / 08</div>
+      <h2 class="section-title">目标解构</h2>
+      <p class="section-sub">"50kg" 这个数字本身不是问题——问题在于它是否会让你更健康。</p>
+
+      <div class="callout risk">
+        <strong>当前体重完全在健康范围。</strong>减到 50kg 并非必须。BMI 18.6 已触及"偏低边缘"，再往下走会触及激素与免疫的红线。
+      </div>
+
+      <div class="callout green">
+        <strong>重新定义目标：</strong>从"体重↓"切换到"体脂↓ + 肌肉线条↑"。同样是减脂，但视野从体重秤转移到镜子。
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px">为什么"体型 vs 体重"会解耦</h3>
+        <p style="font-size:13.5px;color:var(--sec);line-height:1.75">
+          同重量的肌肉比脂肪密度高约 15%。<br>
+          也就是说，<strong style="color:var(--text)">1kg 肌肉比 1kg 脂肪体积更小</strong>。
+          如果你在减脂的同时增肌，体重可能只下降 1–2kg，但腰围、臀围、衣服松紧都会发生明显变化——身体变得紧实、有线条。
+          这就是为什么追逐"50kg"反而是个伪命题：你可能减到 50kg 但体脂率没变，看起来仍是"瘦胖子"（skinny fat）。
+        </p>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="section">
+      <div class="section-num">04 / 08</div>
+      <h2 class="section-title">能量平衡分析</h2>
+      <p class="section-sub">温和赤字而非节食。你几乎全外食，所以热量赤字来自饮食结构调整而非刻意少吃。</p>
+
+      <div class="metrics metrics-4" style="margin-bottom:18px">
+        <div class="metric"><div class="metric-val green">1550</div><div class="metric-label">估算 TDEE（kcal/天）</div></div>
+        <div class="metric"><div class="metric-val">1300–1400</div><div class="metric-label">原方案目标摄入</div></div>
+        <div class="metric"><div class="metric-val">150–250</div><div class="metric-label">原方案赤字（kcal/天）</div></div>
+        <div class="metric"><div class="metric-val green">2 选 1</div><div class="metric-label">Maingaining / CUT</div></div>
+      </div>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:18px 0 10px;letter-spacing:0.04em">Maingaining vs CUT 并排对比</h3>
+      <div class="card card-tight" style="padding:0;overflow:hidden">
+        <table class="comp">
+          <thead><tr>
+            <th>维度</th><th><span class="compare-tag ct-m">Maingaining</span>推荐</th><th><span class="compare-tag ct-c">CUT</span></th>
+          </tr></thead>
+          <tbody>
+            <tr class="row-m"><td class="col-label">每日热量</td><td class="num" style="color:var(--accent);font-weight:600">1790 kcal</td><td class="num" style="color:#3C3489;font-weight:600">1425 kcal</td></tr>
+            <tr><td class="col-label">蛋白质</td><td class="num">94g</td><td class="num">114g</td></tr>
+            <tr><td class="col-label">碳水</td><td class="num">219g</td><td class="num">134g</td></tr>
+            <tr><td class="col-label">脂肪</td><td class="num">60g</td><td class="num">48g</td></tr>
+            <tr><td class="col-label">体重变化</td><td>几乎不变，体型改善</td><td>每月约 −0.5kg</td></tr>
+            <tr><td class="col-label">饥饿感</td><td>几乎没有</td><td>轻微持续饥饿</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout green">
+        <strong>决策建议：</strong>你处于新手红利期，Maingaining 能同时减脂增肌，不需要忍受饥饿感，外食几乎不用刻意控制主食，执行难度远低于 CUT。建议先执行 Maingaining 满 3 个月，再根据实际体型变化决定是否切换 CUT。
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="section">
+      <div class="section-num">05 / 08</div>
+      <h2 class="section-title">营养结构分析</h2>
+      <p class="section-sub">三大宏量的分配决定你"减的是脂肪还是肌肉"。比例错了，体重下降的同时也会丢掉宝贵的肌肉。</p>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:14px 0 8px;letter-spacing:0.04em">三大宏量比例（P30 / F30 / C40）</h3>
+      <div class="macro-bar">
+        <div class="p"></div><div class="f"></div><div class="c"></div>
+      </div>
+      <div class="macro-legend">
+        <span><span class="sw" style="background:var(--accent)"></span>蛋白质 30% · 约 105g</span>
+        <span><span class="sw" style="background:var(--warm)"></span>脂肪 30% · 约 45g</span>
+        <span><span class="sw" style="background:#7A8FA8"></span>碳水 40% · 约 140g</span>
+      </div>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:22px 0 10px;letter-spacing:0.04em">来源拆解</h3>
+      <div class="two-col">
+        <div class="card">
+          <h3>蛋白质 105g</h3>
+          <div class="meal"><div class="meal-t">早餐</div><div class="meal-c"><div class="meal-n">2 个水煮蛋 + 无糖豆浆 300ml</div><div class="meal-d">约 22g 蛋白质</div></div></div>
+          <div class="meal"><div class="meal-t">午餐</div><div class="meal-c"><div class="meal-n">两荤一素（瘦肉/鱼/豆腐优先）</div><div class="meal-d">约 35g 蛋白质</div></div></div>
+          <div class="meal"><div class="meal-t">晚餐</div><div class="meal-c"><div class="meal-n">外食蛋白质（牛排/鸡/火锅牛肉）</div><div class="meal-d">约 40g 蛋白质</div></div></div>
+          <div class="meal"><div class="meal-t">加餐</div><div class="meal-c"><div class="meal-n">训练后无糖豆浆 1 杯</div><div class="meal-d">约 10g 蛋白质</div></div></div>
+        </div>
+        <div class="card">
+          <h3>脂肪 45g / 碳水 140g</h3>
+          <div class="meal"><div class="meal-t">脂肪</div><div class="meal-c"><div class="meal-n">蛋黄 / 鱼油 / 食堂炒菜 / 牛排</div><div class="meal-d">不极端低脂——脂肪过低会影响雌激素合成</div></div></div>
+          <div class="meal"><div class="meal-t">主食碳水</div><div class="meal-c"><div class="meal-n">米饭半碗 / 宽面 / 偶尔细粉</div><div class="meal-d">来自主食而非糖，控量不戒断</div></div></div>
+          <div class="meal"><div class="meal-t">蔬菜碳水</div><div class="meal-c"><div class="meal-n">菜心 / 蔬菜 300g / 火锅配菜</div><div class="meal-d">饱腹感主力，几乎不贡献热量</div></div></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>关键策略：</strong>高蛋白保住肌肉；不极端低脂保证激素正常；碳水主要来自主食和蔬菜，而非糖。三件事缺一不可。
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="section">
+      <div class="section-num">06 / 08</div>
+      <h2 class="section-title">训练负荷分析</h2>
+      <p class="section-sub">三分化逻辑：上肢A / 下肢B / 椭圆机 / 休息。RPE 5–6 为主，全程无跳跃，腿脚友好。</p>
+
+      <h3 style="font-size:14px;color:var(--sec);font-weight:500;margin:14px 0 10px;letter-spacing:0.04em">周训练容量分布（按日）</h3>
+      <div class="card">
+        <div id="report-volume-chart" style="margin-top:4px"></div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="card">
+          <h3>三分化逻辑解读</h3>
+          <div class="meal"><div class="meal-t" style="color:#3C3489">上肢A</div><div class="meal-c"><div class="meal-n">周一 / 周四</div><div class="meal-d">肩胸背 + 二头，刺激上半身线条</div></div></div>
+          <div class="meal"><div class="meal-t" style="color:var(--accent)">下肢B</div><div class="meal-c"><div class="meal-n">周二 / 周五</div><div class="meal-d">臀腿 + 核心，腿脚友好版本</div></div></div>
+          <div class="meal"><div class="meal-t" style="color:#0C447C">椭圆机</div><div class="meal-c"><div class="meal-n">周六独立 + 训练后</div><div class="meal-d">低强度有氧，保护关节</div></div></div>
+          <div class="meal"><div class="meal-t" style="color:var(--sec)">休息</div><div class="meal-c"><div class="meal-n">周三 / 周日</div><div class="meal-d">主动恢复 + 睡前例行</div></div></div>
+        </div>
+        <div class="card">
+          <h3>强度分布（RPE）</h3>
+          <div class="meal"><div class="meal-t">力量训练</div><div class="meal-c"><div class="meal-n">RPE 5–6 为主</div><div class="meal-d">能说短句，留 2–3 次余量</div></div></div>
+          <div class="meal"><div class="meal-t">椭圆机</div><div class="meal-c"><div class="meal-n">RPE 5–6</div><div class="meal-d">能说完整句子为标准</div></div></div>
+          <div class="meal"><div class="meal-t">拉伸放松</div><div class="meal-c"><div class="meal-n">RPE 1–2</div><div class="meal-d">仅做恢复，不追求强度</div></div></div>
+          <div class="meal"><div class="meal-t">睡前例行</div><div class="meal-c"><div class="meal-n">RPE 1</div><div class="meal-d">5 分钟，长期坚持改善体态</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="section">
+      <div class="section-num">07 / 08</div>
+      <h2 class="section-title">阶段性时间轴</h2>
+      <p class="section-sub">体态变化是渐进曲线，不是直线。给自己足够的时间，让身体真的发生结构改变。</p>
+
+      <div class="card">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-when">4 – 8 周</div>
+            <div class="tl-what">开始看到线条变化。腰围细微下降，肩部轮廓开始显现，衣服不会变松但穿上更好看。</div>
+          </div>
+          <div class="tl-item warm">
+            <div class="tl-when">3 个月</div>
+            <div class="tl-what">体态明显改善。身边人开始注意到变化。此时体重可能只下降 1–2kg，但视觉差异显著。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">6 个月以上</div>
+            <div class="tl-what">体型与体重彻底解耦。你不再执着于"50kg"这个数字，因为镜子比体重秤更诚实。</div>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:16px">
+          <strong>健康减重速度：</strong>每月 0.5–1kg。超过这个速度，减掉的更多是水分和肌肉，不是脂肪。
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="section">
+      <div class="section-num">08 / 08</div>
+      <h2 class="section-title">进度测量方法</h2>
+      <p class="section-sub">体重会受水分、食物重量、激素周期波动，短期不是好指标。这 4 种方法替代体重秤。</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>软尺测量</h3>
+          <p style="font-size:13.5px;color:var(--sec);line-height:1.7">每 2 周测一次腰围和臀围（早晨空腹）。<strong style="color:var(--text)">腰围下降 1cm ≈ 减掉 0.5kg 体脂</strong>。</p>
+        </div>
+        <div class="card">
+          <h3>对比照</h3>
+          <p style="font-size:13.5px;color:var(--sec);line-height:1.7">每 4 周在同一时间、同一角度、同一光线下拍照对比。视觉变化比数字更直观。</p>
+        </div>
+        <div class="card">
+          <h3>衣服松紧</h3>
+          <p style="font-size:13.5px;color:var(--sec);line-height:1.7">以前紧的裤子/裙子变松了，是最真实的反馈。记下哪件衣服作为"基准单品"。</p>
+        </div>
+        <div class="card">
+          <h3>力量进步</h3>
+          <p style="font-size:13.5px;color:var(--sec);line-height:1.7">同重量能多做几次，或升了重量——说明肌肉在增加，身体成分在改善。</p>
+        </div>
+      </div>
+
+      <div class="callout green">
+        <strong>如果一定要称体重：</strong>月经结束后第 3–5 天（激素最稳定），早晨起床上厕所后称，<strong>每月只称一次</strong>。每天称重只看到水分波动，没有任何参考价值。
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ TAB 2 · 执行手册 ============ -->
+  <section class="tab-content" id="tab-manual">
+
+    <!-- A -->
+    <div class="module">
+      <span class="module-num">A</span>
+      <h2 class="module-title">周计划总览</h2>
+      <p class="module-sub">7 天网格，当日高亮。颜色编码：上肢A 紫 / 下肢B 绿 / 椭圆机 蓝 / 休息 灰。</p>
+      <div class="week-grid" id="manual-week-grid"></div>
+    </div>
+
+    <!-- B -->
+    <div class="module">
+      <span class="module-num">B</span>
+      <h2 class="module-title">上肢日 A · 约 45 min</h2>
+      <p class="module-sub">周一 / 周四 · 热身 8min + 正式训练 35min + 拉伸 5min + 椭圆机 10–15min</p>
+
+      <div class="card">
+        <h3><span class="pill pill-info" style="margin-right:6px">热身</span>约 8 min</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-upper">1</span><div class="step-b"><div class="step-t">泡沫轴放松背阔肌 / 背中部</div><div class="step-s">各 30s × 1 组，缓慢滚动，停在酸痛点</div></div></div>
+          <div class="step"><span class="step-n s-upper">2</span><div class="step-b"><div class="step-t">颈部侧屈拉伸</div><div class="step-s">左右各 30s × 1 组，缓慢，不用力压</div></div></div>
+          <div class="step"><span class="step-n s-upper">3</span><div class="step-b"><div class="step-t">绕肩 + 肩胛骨主动后缩</div><div class="step-s">绕肩前后各一圈 30s；后缩 8 次 × 1 组</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-info" style="margin-right:6px">正式训练</span>约 35 min · 组间休息 60–90s</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-upper">1</span><div class="step-b"><div class="step-t">侧平举<span class="tag-w">3kg</span></div><div class="step-s">12–15 次 × 4 组 · 手肘微弯，不借力耸肩</div></div></div>
+          <div class="step"><span class="step-n s-upper">2</span><div class="step-b"><div class="step-t">推肩<span class="tag-w">5kg</span></div><div class="step-s">10–15 次 × 4 组 · 站姿，核心收紧，不塌腰</div></div></div>
+          <div class="step"><span class="step-n s-upper">3</span><div class="step-b"><div class="step-t">俯身后平举<span class="tag-w">3kg</span></div><div class="step-s">12 次 × 3 组 · 扶桌站立，上身前倾约 45°</div></div></div>
+          <div class="step"><span class="step-n s-upper">4</span><div class="step-b"><div class="step-t">俯身划船<span class="tag-w">5kg</span></div><div class="step-s">10–15 次 × 4 组 · 单臂，另一手扶桌，肘往后拉不外展</div></div></div>
+          <div class="step"><span class="step-n s-upper">5</span><div class="step-b"><div class="step-t">跪姿俯卧撑<span class="tag-w">自重</span></div><div class="step-s">10–15 次 × 4 组 · 膝盖跪地，腰不塌，胸贴近地面</div></div></div>
+          <div class="step"><span class="step-n s-upper">6</span><div class="step-b"><div class="step-t">哑铃弯举<span class="tag-w">3kg</span></div><div class="step-s">12–15 次 × 3 组 · 站姿，大臂不动，慢放</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-info" style="margin-right:6px">拉伸</span>约 5 min</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-upper">1</span><div class="step-b"><div class="step-t">胸部拉伸</div><div class="step-s">手臂扶门框，身体前倾 · 30s × 1 组</div></div></div>
+          <div class="step"><span class="step-n s-upper">2</span><div class="step-b"><div class="step-t">肩后侧拉伸</div><div class="step-s">单臂横过胸前，另一手辅助 · 每侧 30s</div></div></div>
+          <div class="step"><span class="step-n s-upper">3</span><div class="step-b"><div class="step-t">背阔肌拉伸</div><div class="step-s">双手扶桌边，上身向下压 · 30s × 1 组</div></div></div>
+        </div>
+      </div>
+
+      <div class="callout" style="border-color:#0C447C;background:#F0F6FB">
+        <strong style="color:#0C447C">训练后椭圆机 10–15 min</strong>：低强度匀速，能说话为标准。不想做可跳过，周六独立有氧日兜底。
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="module">
+      <span class="module-num">C</span>
+      <h2 class="module-title">下肢日 B · 约 50 min</h2>
+      <p class="module-sub">周二 / 周五 · 热身 10min + 正式训练 35min + 拉伸 5min + 椭圆机 10–15min</p>
+
+      <div class="card">
+        <h3><span class="pill pill-green" style="margin-right:6px">热身</span>约 10 min</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-lower">1</span><div class="step-b"><div class="step-t">动态拉伸髂腰肌 + 大腿后侧</div><div class="step-s">每侧 8 次 × 1 组，站姿大步</div></div></div>
+          <div class="step"><span class="step-n s-lower">2</span><div class="step-b"><div class="step-t">动态拉伸髋内收肌</div><div class="step-s">10 次 × 1 组，侧弓步左右交替</div></div></div>
+          <div class="step"><span class="step-n s-lower">3</span><div class="step-b"><div class="step-t">9090 髋关节活动</div><div class="step-s">每侧 5 次 × 1 组</div></div></div>
+          <div class="step"><span class="step-n s-lower">4</span><div class="step-b"><div class="step-t">站姿髋部画圈</div><div class="step-s">扶墙，单腿抬起画大圈 · 每侧 10 次</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-green" style="margin-right:6px">正式训练</span>约 35 min · 组间休息 60–90s</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-lower">1</span><div class="step-b"><div class="step-t">杯式深蹲<span class="tag-w">5kg 壶铃</span></div><div class="step-s">15 次 × 3 组 · 脚与肩同宽，蹲到舒适角度，膝盖对准脚尖</div></div></div>
+          <div class="step"><span class="step-n s-lower">2</span><div class="step-b"><div class="step-t">罗马尼亚硬拉<span class="tag-w">5kg × 2</span></div><div class="step-s">15 次 × 3 组 · 膝盖微弯，髋往后推，感受大腿后侧拉伸再站起</div></div></div>
+          <div class="step"><span class="step-n s-lower">3</span><div class="step-b"><div class="step-t">站姿后抬腿<span class="tag-w">3kg 或徒手</span></div><div class="step-s">每侧 15 次 × 3 组 · 扶墙，臀部发力不塌腰</div></div></div>
+          <div class="step"><span class="step-n s-lower">4</span><div class="step-b"><div class="step-t">蚌式开合<span class="tag-w">3kg 或徒手</span></div><div class="step-s">每侧 15 次 × 3 组 · 侧躺，臀中肌发力</div></div></div>
+          <div class="step"><span class="step-n s-lower">5</span><div class="step-b"><div class="step-t">站姿提踵<span class="tag-w">扶墙</span></div><div class="step-s">25 次 × 3 组 · 缓慢下落，感受小腿拉长</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-green" style="margin-right:6px">拉伸</span>约 5 min</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n s-lower">1</span><div class="step-b"><div class="step-t">臀部拉伸</div><div class="step-s">站姿单腿交叉屈膝，扶墙下蹲 · 每侧 30s</div></div></div>
+          <div class="step"><span class="step-n s-lower">2</span><div class="step-b"><div class="step-t">大腿后侧 / 前侧拉伸</div><div class="step-s">单腿前伸脚跟点地 / 单手扶墙抓脚踝 · 每侧 30s</div></div></div>
+          <div class="step"><span class="step-n s-lower">3</span><div class="step-b"><div class="step-t">髂腰肌站姿拉伸</div><div class="step-s">大步站立，后腿伸直 · 每侧 30s</div></div></div>
+        </div>
+      </div>
+
+      <div class="callout" style="border-color:#0C447C;background:#F0F6FB">
+        <strong style="color:#0C447C">训练后椭圆机 10–15 min</strong>：低强度匀速，心率约 120–135 bpm。
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="module">
+      <span class="module-num">D</span>
+      <h2 class="module-title">周六 · 独立椭圆机日</h2>
+      <p class="module-sub">25–30 min 匀速，RPE 5–6，能说完整句子为标准，不追速度。</p>
+      <div class="card">
+        <div class="steps">
+          <div class="step"><span class="step-n s-blue">1</span><div class="step-b"><div class="step-t">椭圆机 25–30 min</div><div class="step-s">全程匀速，RPE 5–6，保护腿脚关节。这是你最佳的有氧选择。</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="module">
+      <span class="module-num">E</span>
+      <h2 class="module-title">每日睡前例行 · 全周 5 min</h2>
+      <p class="module-sub">训练日也做，放洗完澡后、上床前。骨盆前倾 + 腰痛专项。</p>
+      <div class="card">
+        <div class="steps">
+          <div class="step"><span class="step-n s-amber">1</span><div class="step-b"><div class="step-t">髂腰肌站姿拉伸</div><div class="step-s">大步站立，后腿伸直感受髋前侧 · 每侧 30s × 1 组</div></div></div>
+          <div class="step"><span class="step-n s-amber">2</span><div class="step-b"><div class="step-t">死虫（骨盆前倾 + 腰痛专项）</div><div class="step-s">躺床上，腰椎主动贴床，呼气核心收紧，对侧手腿缓慢伸出 · 每侧 7–10 次。腰一旦离床立即停。</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F -->
+    <div class="module">
+      <span class="module-num">F</span>
+      <h2 class="module-title">饮食样板 · 一日五餐</h2>
+      <p class="module-sub">两个方案结构相同，核心差异只有午饭米饭量和晚饭主食是否减量。</p>
+
+      <div class="card">
+        <h3><span class="pill pill-gray" style="margin-right:6px">早饭 8:30</span>两方案相同</h3>
+        <div class="meal"><div class="meal-t">食堂</div><div class="meal-c"><div class="meal-n">水煮蛋 2 个 + 无糖豆浆 300ml<span class="kcal-tag">约 280 kcal</span></div><div class="meal-d">蛋白质约 22g · 全天最好的一顿，不用改。可加一小块卤豆腐补 5g 蛋白质。</div></div></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-gray" style="margin-right:6px">午饭 11:40</span>主食量不同</h3>
+        <div class="meal"><div class="meal-t">两荤一素</div><div class="meal-c"><div class="meal-n">荤菜优先瘦肉 / 鱼 / 豆腐，先吃肉再吃饭</div><div class="meal-d"><span class="compare-tag ct-m">Maingaining</span>米饭正常半碗（约 150g 熟米）<span class="kcal-tag">约 560 kcal</span><br><span class="compare-tag ct-c">CUT</span>米饭小半碗（约 100g 熟米）<span class="kcal-tag">约 490 kcal</span><br>酱汁两个方案都减半</div></div></div>
+        <div class="meal"><div class="meal-t">牛肉拌面</div><div class="meal-c"><div class="meal-n">加双份牛肉，少加酱汁</div><div class="meal-d"><span class="compare-tag ct-m">Maingaining</span>面正常量<span class="kcal-tag">约 550 kcal</span><br><span class="compare-tag ct-c">CUT</span>面减半，不够饱加蛋白质<span class="kcal-tag">约 450 kcal</span></div></div></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-gray" style="margin-right:6px">晚饭 17:30</span>按外食场景执行</h3>
+        <div class="meal"><div class="meal-t">见 G 节</div><div class="meal-c"><div class="meal-n">6 种外食场景 × 两方案差异</div><div class="meal-d">约 520–700 kcal，详见下方外食场景细则</div></div></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="pill pill-gray" style="margin-right:6px">训练日加餐</span>仅 Maingaining 建议，CUT 可选</h3>
+        <div class="meal"><div class="meal-t">训练后<br>30min 内</div><div class="meal-c"><div class="meal-n">无糖豆浆 300ml 或水煮蛋 1 个</div><div class="meal-d"><span class="compare-tag ct-m">Maingaining</span>建议加，约 100–130 kcal · 蛋白质 8–12g，促进训练后肌肉修复<br><span class="compare-tag ct-c">CUT</span>晚饭蛋白质已足够可不加；若训练与晚饭间隔超 2 小时建议加</div></div></div>
+      </div>
+
+      <div class="card" style="border-left:3px solid var(--risk)">
+        <h3 style="color:var(--risk)"><span class="pill pill-risk" style="margin-right:6px">夜间饮品</span>停掉苹果汁</h3>
+        <div class="meal"><div class="meal-t" style="color:var(--risk)">21:30+</div><div class="meal-c"><div class="meal-n">茉莉花茶（纯）或气泡水</div><div class="meal-d">过渡期：苹果汁:茶 = 1:3 兑饮，减少约 60% 糖摄入。每月少摄入 2000–4000 大卡隐性糖分。</div></div></div>
+      </div>
+    </div>
+
+    <!-- G -->
+    <div class="module">
+      <span class="module-num">G</span>
+      <h2 class="module-title">外食场景细则</h2>
+      <p class="module-sub">6 个常见场景 × 两方案差异。蛋白质优先、酱料减半、主食灵活减量。</p>
+
+      <div class="card">
+        <div class="meal"><div class="meal-t">两荤一素</div><div class="meal-c"><div class="meal-n">✓ 最优选 · 几乎不用改</div><div class="meal-d">盐焗鸡 + 酿豆腐 + 炒菜心 ≈ 蛋白质 40g，约 520 kcal。两方案相同。</div></div></div>
+        <div class="meal"><div class="meal-t">牛排日</div><div class="meal-c"><div class="meal-n">牛排正常吃，宽面有差异</div><div class="meal-d"><span class="compare-tag ct-m">Maingaining</span>宽面正常吃完自己那份<span class="kcal-tag">约 650 kcal</span><br><span class="compare-tag ct-c">CUT</span>宽面只吃一半<span class="kcal-tag">约 520 kcal</span></div></div></div>
+        <div class="meal"><div class="meal-t">烧烤日</div><div class="meal-c"><div class="meal-n">油边换牛肉串或鸡胸，玉米保留</div><div class="meal-d">疙瘩汤 <span class="compare-tag ct-m">Maingaining</span>正常喝 · <span class="compare-tag ct-c">CUT</span>减半或不喝<br>酸菜保留，麻酱减半，约 580–650 kcal</div></div></div>
+        <div class="meal"><div class="meal-t">火锅日</div><div class="meal-c"><div class="meal-n">500g 嫩牛肉 + 300g 蔬菜 · 麻酱减半</div><div class="meal-d">底料已是云南鲜舂清汤系，不用换，约 600–700 kcal<br><span class="compare-tag ct-c">CUT</span>不另加主食，<span class="compare-tag ct-m">Maingaining</span>可加少量细粉</div></div></div>
+        <div class="meal"><div class="meal-t">客家菜</div><div class="meal-c"><div class="meal-n">盐焗鸡 + 酿豆腐 + 炒菜心 · 不用改</div><div class="meal-d">这顿本身接近完美的蛋白质 + 蔬菜结构，约 500–550 kcal。两方案相同。</div></div></div>
+        <div class="meal"><div class="meal-t">家煮火锅</div><div class="meal-c"><div class="meal-n">两人半份底料 + 蔬菜 300g + 嫩牛肉 400g（你的份）</div><div class="meal-d">你的摄入约 550–620 kcal，蛋白质约 45g。麻酱减半，两方案相同。</div></div></div>
+      </div>
+    </div>
+
+    <!-- H -->
+    <div class="module">
+      <span class="module-num">H</span>
+      <h2 class="module-title">周末饮食调整</h2>
+      <p class="module-sub">晚起不强迫吃早饭，但第一餐先补蛋白质。允许 1 顿自由餐。</p>
+      <div class="card">
+        <div class="meal"><div class="meal-t">11:30 起床</div><div class="meal-c"><div class="meal-n">起床后先补蛋白质</div><div class="meal-d">无糖豆浆 1 杯 或 鸡蛋 1–2 个，约 100–150 kcal。避免第一餐直接大量碳水。</div></div></div>
+        <div class="meal"><div class="meal-t">午 / 晚</div><div class="meal-c"><div class="meal-n">与工作日外食逻辑相同</div><div class="meal-d"><span class="compare-tag ct-m">Maingaining</span>主食正常吃<br><span class="compare-tag ct-c">CUT</span>主食减 1/3<br>每周允许 1 顿自由餐（通常放周末），不精确控制，吃到八分饱</div></div></div>
+      </div>
+    </div>
+
+    <!-- I -->
+    <div class="module">
+      <span class="module-num">I</span>
+      <h2 class="module-title">每日必做 7 条规则</h2>
+      <p class="module-sub">每条都有科学依据。坚持 4 周，差异可见。</p>
+      <div class="card">
+        <div class="rule"><span class="rule-n">1</span><p class="rule-t"><strong>晚上把苹果汁比例降到 ¼ 或换成纯茶。</strong>液态糖分不产生饱腹感，但直接提供热量并触发胰岛素，是睡前脂肪合成的推手。这一项每月少摄入约 2000–4000 大卡。</p></div>
+        <div class="rule"><span class="rule-n">2</span><p class="rule-t"><strong>每餐先吃蛋白质，最后吃主食。</strong>进食顺序能降低餐后血糖峰值约 30%，减少脂肪合成信号，还能减少整顿饭的总热量摄入。</p></div>
+        <div class="rule"><span class="rule-n">3</span><p class="rule-t"><strong>每天保证 1500ml 以上饮水（不含饮料）。</strong>轻度缺水会被大脑误判为饥饿。充足饮水可提高静息代谢率约 3%，并减少不必要的零食摄入。</p></div>
+        <div class="rule"><span class="rule-n">4</span><p class="rule-t"><strong>训练安排在 17:00–18:30 之间（下班到晚饭前）。</strong>下午 14:00–18:00 是人体核心体温最高期，力量表现最佳，受伤风险最低，训练后的晚饭能促进肌肉恢复。</p></div>
+        <div class="rule"><span class="rule-n">5</span><p class="rule-t"><strong>午休保证完整 60 min（不刷手机）。</strong>午间小睡能恢复皮质醇节律，降低下午的糖分渴望，还能改善晚间训练质量。</p></div>
+        <div class="rule"><span class="rule-n">6</span><p class="rule-t"><strong>尽量 23:30 前上床，手机远离床头。</strong>睡眠不足 7 小时会使生长激素分泌减少 70%，同时饥饿素上升 15%、瘦素下降 15%，导致次日多吃约 300 大卡。</p></div>
+        <div class="rule"><span class="rule-n">7</span><p class="rule-t"><strong>月经期前 2 天 + 经期前 3 天：减少训练强度，热量不要再削减。</strong>黄体期代谢本身升高约 100–300 大卡，此阶段过度亏空会加重痛经、疲劳和情绪波动。</p></div>
+      </div>
+    </div>
+
+    <!-- J -->
+    <div class="module">
+      <span class="module-num">J</span>
+      <h2 class="module-title">经期方案调整</h2>
+      <p class="module-sub">两个方案相同。经期前 2 天 + 经期前 3 天降强度，热量不削减。</p>
+      <div class="callout risk">
+        <strong>经前 2 天 + 经期前 3 天：</strong>下肢日改为 20 min 低强度椭圆机，上肢日可减量或正常做。
+      </div>
+      <div class="callout warn">
+        <strong>热量这几天不削减，正常吃。</strong>CUT 方案这几天也暂时按 Maingaining 的量执行——黄体期代谢本身升高约 100–300 大卡，过度亏空会加重痛经和疲劳。
+      </div>
+      <div class="callout green">
+        <strong>痛经期间不训练。</strong>完全休息。等痛感消退后再恢复，从椭圆机 15 min 开始过渡。
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ TAB 3 · 每日打卡 + 数据看板 ============ -->
+  <section class="tab-content active" id="tab-tracker">
+
+    <!-- Today header -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+      <div>
+        <div style="font-family:var(--serif);font-size:24px;color:var(--text);letter-spacing:-0.01em" id="today-date-display">今日打卡</div>
+        <div style="font-size:12.5px;color:var(--sec);margin-top:4px" id="today-context">加载中...</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost no-print" id="btn-reonboard" style="font-size:12.5px;padding:8px 14px;min-height:38px">重新设置</button>
+        <button class="btn btn-ghost no-print" id="btn-export" style="font-size:12.5px;padding:8px 14px;min-height:38px">导出 JSON</button>
+      </div>
+    </div>
+
+    <!-- Check-in form -->
+    <div class="card no-print" style="margin-bottom:18px">
+      <div style="font-family:var(--serif);font-size:18px;margin-bottom:14px;color:var(--text)">今日打卡</div>
+
+      <!-- Group 1: 训练 -->
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:6px">
+        <div style="font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:0.08em;margin-bottom:10px">今日训练</div>
+
+        <div class="form-group">
+          <label class="form-label">今天训练了吗？</label>
+          <div class="toggle-row" id="train-toggle">
+            <button class="toggle" data-val="true">是</button>
+            <button class="toggle" data-val="false">否（休息）</button>
+          </div>
+        </div>
+
+        <div id="train-fields" style="display:none">
+          <div class="form-group">
+            <label class="form-label">训练类型</label>
+            <div class="toggle-row" id="train-type">
+              <button class="toggle" data-val="上肢A">上肢A</button>
+              <button class="toggle" data-val="下肢B">下肢B</button>
+              <button class="toggle" data-val="椭圆机">椭圆机</button>
+              <button class="toggle" data-val="其他">其他</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">时长（分钟）</label>
+            <input type="number" class="input" id="train-duration" min="0" max="300" placeholder="如 45">
+          </div>
+          <div class="form-group">
+            <label class="form-label">感知强度 RPE</label>
+            <div class="slider-wrap">
+              <input type="range" class="slider" id="train-rpe" min="1" max="10" value="5">
+              <span class="slider-val" id="rpe-display">5</span>
+            </div>
+            <div class="form-hint">1 = 完全休息 · 5 = 中等（能说短句）· 10 = 极限</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">备注（可选）</label>
+            <input type="text" class="input" id="train-notes" placeholder="如：动作完成度、身体感受">
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2: 饮食 -->
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:6px">
+        <div style="font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:0.08em;margin-bottom:10px">今日饮食</div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label">总热量估算（大卡）</label>
+            <input type="number" class="input" id="nut-calories" min="0" max="5000" placeholder="如 1650">
+          </div>
+          <div class="form-group">
+            <label class="form-label">蛋白质摄入（g，可选）</label>
+            <input type="number" class="input" id="nut-protein" min="0" max="500" placeholder="如 100">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label">喝了苹果汁吗？</label>
+            <div class="toggle-row" id="nut-apple">
+              <button class="toggle" data-val="false">否</button>
+              <button class="toggle warn" data-val="true">是</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">饮水量（ml）</label>
+            <input type="number" class="input" id="nut-water" min="0" max="5000" placeholder="如 1800">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">执行了蛋白优先顺序？</label>
+          <div class="toggle-row" id="nut-protein-first">
+            <button class="toggle" data-val="true">是</button>
+            <button class="toggle" data-val="false">否</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: 状态 -->
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:6px">
+        <div style="font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:0.08em;margin-bottom:10px">今日状态</div>
+
+        <div class="form-group">
+          <label class="form-label">昨晚睡眠（小时）</label>
+          <div class="slider-wrap">
+            <input type="range" class="slider" id="st-sleep" min="0" max="10" step="0.5" value="7">
+            <span class="slider-val" id="sleep-display">7</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">精力水平（1–5）</label>
+          <div class="energy-dots" id="st-energy">
+            <button class="energy-dot" data-val="1">1</button>
+            <button class="energy-dot" data-val="2">2</button>
+            <button class="energy-dot" data-val="3">3</button>
+            <button class="energy-dot" data-val="4">4</button>
+            <button class="energy-dot" data-val="5">5</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label class="form-label">肌肉酸痛</label>
+            <div class="toggle-row" id="st-soreness">
+              <button class="toggle" data-val="none">无</button>
+              <button class="toggle" data-val="mild">轻</button>
+              <button class="toggle" data-val="moderate">中</button>
+              <button class="toggle risk" data-val="severe">重</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">心情</label>
+            <div class="toggle-row" id="st-mood">
+              <button class="toggle" data-val="good">好</button>
+              <button class="toggle" data-val="neutral">平</button>
+              <button class="toggle warn" data-val="stressed">压力</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">经期阶段（自动计算，可手动覆盖）</label>
+          <div id="period-auto" style="font-size:12.5px;color:var(--sec);margin-bottom:8px">自动计算中...</div>
+          <div class="toggle-row" id="st-period">
+            <button class="toggle" data-val="auto">自动</button>
+            <button class="toggle risk" data-val="menstrual">月经期</button>
+            <button class="toggle" data-val="follicular">卵泡期</button>
+            <button class="toggle warm" data-val="ovulation">排卵期</button>
+            <button class="toggle warn" data-val="lutealLate">经前</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btn-analyze">分析今日</button>
+        <button class="btn btn-ghost" id="btn-save">仅保存</button>
+        <button class="btn btn-ghost" id="btn-clear">清空表单</button>
+      </div>
+    </div>
+
+    <!-- Analysis result -->
+    <div id="analysis-result" style="display:none;margin-bottom:18px"></div>
+
+    <!-- Dashboard -->
+    <div style="font-family:var(--serif);font-size:20px;color:var(--text);margin:24px 0 14px;letter-spacing:-0.01em">数据看板</div>
+
+    <div style="font-size:13px;color:var(--sec);margin-bottom:10px;letter-spacing:0.04em">本周（最近 7 天）</div>
+    <div class="dash-grid" id="weekly-summary"></div>
+
+    <div style="font-size:13px;color:var(--sec);margin:22px 0 10px;letter-spacing:0.04em">近 30 天趋势</div>
+    <div id="monthly-charts"></div>
+
+    <div style="font-size:13px;color:var(--sec);margin:22px 0 10px;letter-spacing:0.04em">身体记录（可选）</div>
+    <div class="card" id="body-log-card">
+      <div class="field-row" style="margin-bottom:10px">
+        <div class="form-group" style="margin-bottom:6px">
+          <label class="form-label" style="margin-bottom:4px">体重（kg）</label>
+          <input type="number" class="input" id="bl-weight" step="0.1" placeholder="如 55.2">
+        </div>
+        <div class="form-group" style="margin-bottom:6px">
+          <label class="form-label" style="margin-bottom:4px">腰围（cm）</label>
+          <input type="number" class="input" id="bl-waist" step="0.5" placeholder="如 68">
+        </div>
+      </div>
+      <div class="field-row" style="margin-bottom:10px">
+        <div class="form-group" style="margin-bottom:6px">
+          <label class="form-label" style="margin-bottom:4px">臀围（cm）</label>
+          <input type="number" class="input" id="bl-hip" step="0.5" placeholder="如 88">
+        </div>
+        <div class="form-group" style="margin-bottom:6px">
+          <label class="form-label" style="margin-bottom:4px">日期</label>
+          <input type="date" class="input" id="bl-date">
+        </div>
+      </div>
+      <button class="btn btn-warm" id="btn-save-body" style="min-height:38px;padding:8px 18px">记录身体数据</button>
+      <div id="body-log-list" style="margin-top:14px"></div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- Onboarding modal -->
+<div class="modal-overlay" id="onboarding-modal">
+  <div class="modal">
+    <h2>初次见面</h2>
+    <p class="sub">回答 3 个问题，让规则引擎和经期推算为你定制每日分析。数据只存在本机，不上传任何服务器。</p>
+
+    <div class="form-group">
+      <label class="form-label">当前饮食方案</label>
+      <div class="toggle-row" id="ob-plan">
+        <button class="toggle active" data-val="maingaining">Maingaining · 1790 kcal</button>
+        <button class="toggle" data-val="cut">CUT · 1425 kcal</button>
+      </div>
+      <div class="form-hint">新手红利期推荐 Maingaining，3 个月后再评估是否切换 CUT。</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">上次月经开始日期</label>
+      <input type="date" class="input" id="ob-period" required>
+      <div class="form-hint">用于推算经期阶段（默认周期 28 天）。可在打卡表单手动覆盖。</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">当前体重（kg，可选）</label>
+      <input type="number" class="input" id="ob-weight" step="0.1" placeholder="如 55">
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="ob-save" style="flex:1">开始打卡</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ============ 1. Storage ============ */
+const Storage = {
+  KEY: 'personal-fitness-report',
+  DEFAULT: {
+    profile: {currentPlan:'maingaining', height:164, weight:55, targetWeight:50, lastPeriodStart:null, cycleLength:28, onboarded:false},
+    logs: {},
+    bodyLog: {}
+  },
+  load(){
+    try{
+      const raw = localStorage.getItem(this.KEY);
+      if(!raw) return JSON.parse(JSON.stringify(this.DEFAULT));
+      const data = JSON.parse(raw);
+      if(!data.profile) data.profile = {};
+      Object.assign(data.profile, this.DEFAULT.profile, data.profile);
+      if(!data.logs) data.logs = {};
+      if(!data.bodyLog) data.bodyLog = {};
+      return data;
+    }catch(e){
+      console.warn('Storage load failed, reset:', e);
+      return JSON.parse(JSON.stringify(this.DEFAULT));
+    }
+  },
+  save(data){
+    try{
+      localStorage.setItem(this.KEY, JSON.stringify(data));
+      return true;
+    }catch(e){
+      if(e && e.name === 'QuotaExceededError'){
+        alert('本地存储已满，请导出 JSON 备份后清理旧数据');
+      }
+      return false;
+    }
+  },
+  export(data){
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fitness-report-backup-' + formatDate(new Date()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+};
+
+/* ============ 2. PeriodCalculator ============ */
+const PeriodCalculator = {
+  calculate(lastPeriodStart, cycleLength, today){
+    if(!lastPeriodStart) return {phase:'unknown', dayOfCycle:0, isDeloadTrigger:false};
+    const start = new Date(lastPeriodStart + 'T00:00:00');
+    const now = new Date(today + 'T00:00:00');
+    if(isNaN(start.getTime()) || isNaN(now.getTime())) return {phase:'unknown', dayOfCycle:0, isDeloadTrigger:false};
+    const days = Math.floor((now - start) / 86400000);
+    let dayOfCycle = (days % cycleLength + cycleLength) % cycleLength + 1;
+    let phase, isDeloadTrigger = false;
+    if(dayOfCycle >= 1 && dayOfCycle <= 5) phase = 'menstrual';
+    else if(dayOfCycle <= 14) phase = 'follicular';
+    else if(dayOfCycle <= 21) phase = 'ovulation';
+    else { phase = 'lutealLate'; if(dayOfCycle >= cycleLength - 1) isDeloadTrigger = true; }
+    return {phase, dayOfCycle, isDeloadTrigger};
+  },
+  label(phase){
+    return ({menstrual:'月经期', follicular:'卵泡期', ovulation:'排卵/黄体早期', lutealLate:'经前（黄体晚期）', unknown:'未设置'})[phase] || '未知';
+  }
+};
+
+/* ============ 3. WeeklyPlanHelper ============ */
+const WeeklyPlanHelper = {
+  plan: {
+    0:{type:'rest', label:'休息'},
+    1:{type:'upperA', label:'上肢A'},
+    2:{type:'lowerB', label:'下肢B'},
+    3:{type:'rest', label:'休息'},
+    4:{type:'upperA', label:'上肢A'},
+    5:{type:'lowerB', label:'下肢B'},
+    6:{type:'elliptical', label:'椭圆机'}
+  },
+  getExpected(dayOfWeek){ return this.plan[dayOfWeek]; },
+  isStrength(type){ return type === 'upperA' || type === 'lowerB'; },
+  typeLabel(t){
+    return ({upperA:'上肢A', lowerB:'下肢B', elliptical:'椭圆机', rest:'休息'})[t] || t;
+  }
+};
+
+/* ============ 4. RuleEngine ============ */
+const RuleEngine = {
+  targets: {maingaining:1790, cut:1425},
+  analyze(logEntry, profile, expectedPlan){
+    const todayAssessment = [];
+    const tomorrowSuggestions = [];
+    const phase = (logEntry.status && logEntry.status.periodPhase) || 'unknown';
+    const isMenstrual = phase === 'menstrual';
+    const isPreMenstrual = phase === 'lutealLate';
+    const target = this.targets[profile.currentPlan] || 1790;
+    const calories = logEntry.nutrition && logEntry.nutrition.calories;
+
+    // 1. Training match
+    if(expectedPlan){
+      const exp = expectedPlan;
+      const did = logEntry.training && logEntry.training.didTrain;
+      const loggedType = logEntry.training && logEntry.training.type;
+      if(exp.type === 'rest'){
+        if(didTrain) todayAssessment.push({type:'training', status:'extra', message:'今天本为休息日，做了额外训练——注意恢复', severity:'info'});
+        else todayAssessment.push({type:'training', status:'rest', message:'今天为休息日，按计划休息', severity:'success'});
+      } else {
+        if(!didTrain){
+          if(isMenstrual || isPreMenstrual){
+            todayAssessment.push({type:'training', status:'skipped', message:'经期/经前未训练，符合经期方案', severity:'info'});
+          } else {
+            todayAssessment.push({type:'training', status:'missing', message:'今日应做 ' + exp.label + '，未完成', severity:'warning'});
+            if(WeeklyPlanHelper.isStrength(exp.type)){
+              tomorrowSuggestions.push({type:'training', message:'今日漏练 ' + exp.label + '，建议明天补上（可替换原休息日）', priority:'high'});
+            }
+          }
+        } else {
+          const expLabel = WeeklyPlanHelper.typeLabel(exp.type);
+          if(loggedType === expLabel || loggedType === exp.type){
+            todayAssessment.push({type:'training', status:'complete', message:'今日完成 ' + expLabel + '，与计划一致', severity:'success'});
+          } else {
+            todayAssessment.push({type:'training', status:'mismatch', message:'今日计划 ' + expLabel + '，实际做了 ' + loggedType, severity:'warning'});
+          }
+        }
+      }
+    }
+
+    // 2. Calorie check
+    if(calories != null && !isNaN(calories)){
+      const tolerance = isMenstrual ? 200 : 100;
+      const diff = calories - target;
+      if(Math.abs(diff) <= tolerance){
+        todayAssessment.push({type:'calories', status:'ok', message:'热量摄入 ' + calories + ' 大卡，达标（目标 ' + target + ' ±' + tolerance + '）', severity:'success'});
+      } else if(diff > 200){
+        todayAssessment.push({type:'calories', status:'over', message:'热量摄入 ' + calories + ' 大卡，超出目标 ' + diff + ' 大卡', severity:'warning'});
+        tomorrowSuggestions.push({type:'calories', message:'今日热量超出较多，明天晚餐轻量化（如宽面只吃一半）', priority:'normal'});
+      } else if(diff < -300){
+        todayAssessment.push({type:'calories', status:'under', message:'热量摄入 ' + calories + ' 大卡，低于目标 ' + (-diff) + ' 大卡', severity:'warning'});
+        tomorrowSuggestions.push({type:'calories', message:'今日热量偏低，明天加一份训练后豆浆补充蛋白质', priority:'normal'});
+      } else {
+        todayAssessment.push({type:'calories', status:'ok', message:'热量摄入 ' + calories + ' 大卡，接近目标', severity:'info'});
+      }
+    }
+
+    // 3. Sleep
+    const sleep = logEntry.status && logEntry.status.sleep;
+    if(sleep != null && !isNaN(sleep)){
+      if(sleep >= 7) todayAssessment.push({type:'sleep', status:'good', message:'睡眠 ' + sleep + 'h，充足', severity:'success'});
+      else if(sleep >= 6) todayAssessment.push({type:'sleep', status:'ok', message:'睡眠 ' + sleep + 'h，偏少', severity:'info'});
+      else {
+        todayAssessment.push({type:'sleep', status:'low', message:'睡眠仅 ' + sleep + 'h，影响恢复', severity:'warning'});
+        tomorrowSuggestions.push({type:'sleep', message:'今日睡眠不足 6 小时，明天降强度：椭圆机代替力量训练', priority:'high'});
+      }
+    }
+
+    // 4. Apple juice
+    if(logEntry.nutrition && logEntry.nutrition.appleJuice === true){
+      todayAssessment.push({type:'appleJuice', status:'bad', message:'今日喝了苹果汁，含隐性糖分（每月累计约 2000–4000 大卡）', severity:'warning'});
+      tomorrowSuggestions.push({type:'appleJuice', message:'明天尝试把苹果汁换成茉莉花茶，或 1:3 兑饮过渡', priority:'normal'});
+    } else if(logEntry.nutrition && logEntry.nutrition.appleJuice === false){
+      todayAssessment.push({type:'appleJuice', status:'good', message:'今日未喝苹果汁，优秀', severity:'success'});
+    }
+
+    // 5. Hydration
+    const water = logEntry.nutrition && logEntry.nutrition.water;
+    if(water != null && !isNaN(water)){
+      if(water >= 1500) todayAssessment.push({type:'water', status:'good', message:'饮水 ' + water + 'ml，达标', severity:'success'});
+      else todayAssessment.push({type:'water', status:'low', message:'饮水仅 ' + water + 'ml，不足 1500ml', severity:'info'});
+    }
+
+    // 6. Protein order
+    if(logEntry.nutrition && logEntry.nutrition.proteinFirst === true){
+      todayAssessment.push({type:'proteinOrder', status:'good', message:'执行了蛋白优先顺序', severity:'success'});
+    } else if(logEntry.nutrition && logEntry.nutrition.proteinFirst === false){
+      todayAssessment.push({type:'proteinOrder', status:'bad', message:'今日未执行蛋白优先顺序，明天记得先吃蛋白质', severity:'info'});
+    }
+
+    // 7. Period phase
+    if(phase === 'menstrual'){
+      todayAssessment.push({type:'period', status:'info', message:'月经期：热量不削减，建议休息或 20min 低强度椭圆机', severity:'info'});
+      tomorrowSuggestions.push({type:'period', message:'明天按经期方案：20min 低强度椭圆机 或 休息', priority:'high'});
+    } else if(phase === 'lutealLate'){
+      todayAssessment.push({type:'period', status:'info', message:'经前期：注意降强度，热量不削减（黄体期代谢升高 100–300 大卡）', severity:'info'});
+      tomorrowSuggestions.push({type:'period', message:'明天按经期方案：下肢日改 20min 椭圆机，热量不削减', priority:'high'});
+    }
+
+    // 8. Combined status
+    const energy = logEntry.status && logEntry.status.energy;
+    const soreness = logEntry.status && logEntry.status.soreness;
+    const mood = logEntry.status && logEntry.status.mood;
+    if(energy != null && soreness && mood){
+      let recovery = 'good';
+      let msg = '恢复状态良好';
+      if(energy <= 2 || soreness === 'severe' || mood === 'stressed'){
+        recovery = 'poor';
+        const parts = [];
+        if(energy <= 2) parts.push('精力偏低');
+        if(soreness === 'severe') parts.push('酸痛明显');
+        if(mood === 'stressed') parts.push('压力较大');
+        msg = '恢复状态欠佳：' + parts.join('、');
+      } else if(energy === 3 || soreness === 'moderate'){
+        recovery = 'fair';
+        msg = '恢复状态一般';
+      }
+      todayAssessment.push({type:'recovery', status:recovery, message:msg, severity:recovery==='good'?'success':recovery==='fair'?'info':'warning'});
+      if(recovery === 'poor' && (energy <= 2 || soreness === 'severe')){
+        tomorrowSuggestions.push({type:'recovery', message:'今日精力低 + 酸痛重，明天建议椭圆机或休息', priority:'high'});
+      }
+    }
+
+    // Weekend free meal allowance
+    if(logEntry.date){
+      const tomorrow = new Date(logEntry.date + 'T00:00:00');
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowDow = tomorrow.getDay();
+      if(tomorrowDow === 0 || tomorrowDow === 6){
+        tomorrowSuggestions.push({type:'weekend', message:'明天是周末，允许 1 顿自由餐（吃到八分饱）', priority:'normal'});
+      }
+    }
+
+    return {todayAssessment, tomorrowSuggestions};
+  }
+};
+
+/* ============ Helpers ============ */
+function formatDate(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + dd;
+}
+function todayKey(){ return formatDate(new Date()); }
+function escapeHtml(s){
+  if(s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+function $(id){ return document.getElementById(id); }
+
+/* ============ 5. CheckInForm ============ */
+const CheckInForm = {
+  state: {
+    didTrain: null, type: null, duration: null, rpe: 5, notes: '',
+    calories: null, protein: null, appleJuice: null, water: null, proteinFirst: null,
+    sleep: 7, energy: null, soreness: null, mood: null, periodPhase: 'auto'
+  },
+  todayDate: '',
+  expectedPlan: null,
+  autoPhase: 'unknown',
+
+  init(){
+    this.todayDate = todayKey();
+    const now = new Date();
+    const dayOfWeek = now.getDay();
+    this.expectedPlan = WeeklyPlanHelper.getExpected(dayOfWeek);
+    const p = App.data.profile;
+    const calc = PeriodCalculator.calculate(p.lastPeriodStart, p.cycleLength || 28, this.todayDate);
+    this.autoPhase = calc.phase;
+
+    // Update header
+    const weekdays = ['日','一','二','三','四','五','六'];
+    $('today-date-display').textContent = '今日打卡 · ' + this.todayDate;
+    $('today-context').innerHTML = '周' + weekdays[dayOfWeek] + ' · 计划：<strong style="color:var(--accent)">' + this.expectedPlan.label + '</strong>' +
+      ' · 当前方案：<strong>' + (p.currentPlan === 'maingaining' ? 'Maingaining' : 'CUT') + '</strong> · 目标 ' + (RuleEngine.targets[p.currentPlan] || 1790) + ' kcal';
+
+    // Period auto display
+    $('period-auto').innerHTML = '自动计算：' + PeriodCalculator.label(this.autoPhase) +
+      (calc.dayOfCycle ? '（周期第 ' + calc.dayOfCycle + ' 天）' : '') +
+      (p.lastPeriodStart ? '' : ' · 请在「重新设置」中填写上次月经日期');
+
+    // Bind toggles
+    this.bindToggleGroup('train-toggle', 'didTrain', v => {
+      $('train-fields').style.display = v === true ? 'block' : 'none';
+    });
+    this.bindToggleGroup('train-type', 'type');
+    this.bindToggleGroup('nut-apple', 'appleJuice');
+    this.bindToggleGroup('nut-protein-first', 'proteinFirst');
+    this.bindToggleGroup('st-soreness', 'soreness');
+    this.bindToggleGroup('st-mood', 'mood');
+    this.bindToggleGroup('st-period', 'periodPhase', v => {
+      // handled in collect
+    });
+
+    // Energy dots
+    $('st-energy').querySelectorAll('.energy-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('st-energy').querySelectorAll('.energy-dot').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.state.energy = parseInt(btn.dataset.val, 10);
+      });
+    });
+
+    // Sliders
+    $('train-rpe').addEventListener('input', e => {
+      this.state.rpe = parseInt(e.target.value, 10);
+      $('rpe-display').textContent = this.state.rpe;
+    });
+    $('st-sleep').addEventListener('input', e => {
+      this.state.sleep = parseFloat(e.target.value);
+      $('sleep-display').textContent = this.state.sleep;
+    });
+
+    // Inputs
+    $('train-duration').addEventListener('input', e => { this.state.duration = e.target.value ? parseInt(e.target.value, 10) : null; });
+    $('train-notes').addEventListener('input', e => { this.state.notes = e.target.value; });
+    $('nut-calories').addEventListener('input', e => { this.state.calories = e.target.value ? parseInt(e.target.value, 10) : null; });
+    $('nut-protein').addEventListener('input', e => { this.state.protein = e.target.value ? parseInt(e.target.value, 10) : null; });
+    $('nut-water').addEventListener('input', e => { this.state.water = e.target.value ? parseInt(e.target.value, 10) : null; });
+
+    // Buttons
+    $('btn-analyze').addEventListener('click', () => this.handleAnalyze());
+    $('btn-save').addEventListener('click', () => this.handleSave(false));
+    $('btn-clear').addEventListener('click', () => this.handleClear());
+
+    // Load today's existing log if any
+    const existing = App.data.logs[this.todayDate];
+    if(existing) this.loadFromLog(existing);
+  },
+
+  bindToggleGroup(groupId, stateKey, onChange){
+    const group = $(groupId);
+    group.querySelectorAll('.toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.toggle').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        let v = btn.dataset.val;
+        if(v === 'true') v = true;
+        else if(v === 'false') v = false;
+        this.state[stateKey] = v;
+        if(onChange) onChange(v);
+      });
+    });
+  },
+
+  loadFromLog(log){
+    if(log.training){
+      this.state.didTrain = log.training.didTrain;
+      this.state.type = log.training.type;
+      this.state.duration = log.training.duration;
+      this.state.rpe = log.training.rpe || 5;
+      this.state.notes = log.training.notes || '';
+      this.activateToggle('train-toggle', log.training.didTrain);
+      if(log.training.didTrain){
+        $('train-fields').style.display = 'block';
+        this.activateToggle('train-type', log.training.type);
+        $('train-duration').value = log.training.duration || '';
+        $('train-rpe').value = this.state.rpe;
+        $('rpe-display').textContent = this.state.rpe;
+        $('train-notes').value = this.state.notes;
+      }
+    }
+    if(log.nutrition){
+      this.state.calories = log.nutrition.calories;
+      this.state.protein = log.nutrition.protein;
+      this.state.appleJuice = log.nutrition.appleJuice;
+      this.state.water = log.nutrition.water;
+      this.state.proteinFirst = log.nutrition.proteinFirst;
+      $('nut-calories').value = log.nutrition.calories || '';
+      $('nut-protein').value = log.nutrition.protein || '';
+      $('nut-water').value = log.nutrition.water || '';
+      this.activateToggle('nut-apple', log.nutrition.appleJuice);
+      this.activateToggle('nut-protein-first', log.nutrition.proteinFirst);
+    }
+    if(log.status){
+      this.state.sleep = log.status.sleep != null ? log.status.sleep : 7;
+      this.state.energy = log.status.energy;
+      this.state.soreness = log.status.soreness;
+      this.state.mood = log.status.mood;
+      this.state.periodPhase = log.status.periodPhase || 'auto';
+      $('st-sleep').value = this.state.sleep;
+      $('sleep-display').textContent = this.state.sleep;
+      if(this.state.energy != null){
+        $('st-energy').querySelectorAll('.energy-dot').forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.val,10) === this.state.energy);
+        });
+      }
+      this.activateToggle('st-soreness', log.status.soreness);
+      this.activateToggle('st-mood', log.status.mood);
+      this.activateToggle('st-period', this.state.periodPhase);
+    }
+    if(log.analysis){
+      this.renderAnalysis(log.analysis);
+    }
+  },
+
+  activateToggle(groupId, val){
+    const group = $(groupId);
+    if(!group) return;
+    let matchVal = val;
+    if(val === true) matchVal = 'true';
+    else if(val === false) matchVal = 'false';
+    group.querySelectorAll('.toggle').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === String(matchVal));
+    });
+  },
+
+  collect(){
+    const phase = this.state.periodPhase === 'auto' ? this.autoPhase : this.state.periodPhase;
+    const log = {
+      date: this.todayDate,
+      dayOfWeek: new Date(this.todayDate + 'T00:00:00').getDay(),
+      training: {
+        didTrain: this.state.didTrain === true,
+        type: this.state.didTrain === true ? (this.state.type || '') : '',
+        duration: this.state.didTrain === true ? (this.state.duration || null) : null,
+        rpe: this.state.didTrain === true ? this.state.rpe : null,
+        notes: this.state.didTrain === true ? (this.state.notes || '') : ''
+      },
+      nutrition: {
+        calories: this.state.calories != null && !isNaN(this.state.calories) ? this.state.calories : null,
+        protein: this.state.protein != null && !isNaN(this.state.protein) ? this.state.protein : null,
+        appleJuice: this.state.appleJuice,
+        water: this.state.water != null && !isNaN(this.state.water) ? this.state.water : null,
+        proteinFirst: this.state.proteinFirst
+      },
+      status: {
+        sleep: this.state.sleep != null && !isNaN(this.state.sleep) ? this.state.sleep : null,
+        energy: this.state.energy,
+        soreness: this.state.soreness,
+        mood: this.state.mood,
+        periodPhase: phase
+      }
+    };
+    return log;
+  },
+
+  handleAnalyze(){
+    const log = this.collect();
+    const result = RuleEngine.analyze(log, App.data.profile, this.expectedPlan);
+    log.analysis = {
+      generatedAt: new Date().toISOString(),
+      todayAssessment: result.todayAssessment,
+      tomorrowSuggestions: result.tomorrowSuggestions
+    };
+    App.data.logs[this.todayDate] = log;
+    Storage.save(App.data);
+    this.renderAnalysis(log.analysis);
+    DashboardRenderer.render();
+    this.scrollTo($('analysis-result'));
+  },
+
+  handleSave(showMsg){
+    const log = this.collect();
+    // preserve existing analysis if present
+    const existing = App.data.logs[this.todayDate];
+    if(existing && existing.analysis) log.analysis = existing.analysis;
+    App.data.logs[this.todayDate] = log;
+    Storage.save(App.data);
+    DashboardRenderer.render();
+    if(showMsg !== false){
+      const note = document.createElement('div');
+      note.textContent = '已保存 ✓';
+      note.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--success);color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;z-index:200;animation:fade .2s';
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 1500);
+    }
+  },
+
+  handleClear(){
+    if(!confirm('清空今日表单？已保存的数据不会丢失。')) return;
+    ['train-duration','train-notes','nut-calories','nut-protein','nut-water'].forEach(id => $(id).value = '');
+    ['train-toggle','train-type','nut-apple','nut-protein-first','st-soreness','st-mood','st-period'].forEach(id => {
+      $(id).querySelectorAll('.toggle').forEach(b => b.classList.remove('active'));
+    });
+    $('st-energy').querySelectorAll('.energy-dot').forEach(b => b.classList.remove('active'));
+    $('train-fields').style.display = 'none';
+    $('train-rpe').value = 5; $('rpe-display').textContent = '5';
+    $('st-sleep').value = 7; $('sleep-display').textContent = '7';
+    this.state = {
+      didTrain: null, type: null, duration: null, rpe: 5, notes: '',
+      calories: null, protein: null, appleJuice: null, water: null, proteinFirst: null,
+      sleep: 7, energy: null, soreness: null, mood: null, periodPhase: 'auto'
+    };
+    $('analysis-result').style.display = 'none';
+  },
+
+  scrollTo(el){
+    setTimeout(() => {
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 100);
+  },
+
+  renderAnalysis(analysis){
+    const el = $('analysis-result');
+    if(!analysis || (!analysis.todayAssessment && !analysis.tomorrowSuggestions)){
+      el.style.display = 'none';
+      return;
+    }
+    let html = '<div class="card" style="border-left:3px solid var(--accent)">';
+    html += '<div style="font-family:var(--serif);font-size:18px;margin-bottom:14px;color:var(--text)">分析结果</div>';
+
+    if(analysis.todayAssessment && analysis.todayAssessment.length){
+      html += '<div class="analysis-section"><h4>今日分析</h4>';
+      analysis.todayAssessment.forEach(item => {
+        const iconMap = {success:'✓', warning:'!', risk:'×', info:'·'};
+        html += '<div class="analysis-item"><span class="ai-icon ai-' + item.severity + '">' + (iconMap[item.severity] || '·') + '</span><span class="ai-msg">' + escapeHtml(item.message) + '</span></div>';
+      });
+      html += '</div>';
+    }
+
+    if(analysis.tomorrowSuggestions && analysis.tomorrowSuggestions.length){
+      html += '<div class="analysis-section" style="border-top:1px solid var(--border);padding-top:14px"><h4>明日建议</h4>';
+      analysis.tomorrowSuggestions.forEach(item => {
+        html += '<div class="suggestion-item"><span class="sg-prio sg-' + item.priority + '">' + (item.priority === 'high' ? '优先' : '建议') + '</span><span class="sg-msg">' + escapeHtml(item.message) + '</span></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '</div>';
+    el.innerHTML = html;
+    el.style.display = 'block';
+  }
+};
+
+/* ============ 6. DashboardRenderer ============ */
+const DashboardRenderer = {
+  init(){
+    $('btn-save-body').addEventListener('click', () => this.saveBodyLog());
+    $('bl-date').value = todayKey();
+    this.render();
+  },
+
+  render(){
+    this.renderWeekly();
+    this.renderMonthly();
+    this.renderBodyLog();
+  },
+
+  getRecentLogs(days){
+    const out = [];
+    const today = new Date();
+    for(let i = days - 1; i >= 0; i--){
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const key = formatDate(d);
+      out.push({date: key, dow: d.getDay(), log: App.data.logs[key] || null});
+    }
+    return out;
+  },
+
+  renderWeekly(){
+    const logs = this.getRecentLogs(7);
+    const target = RuleEngine.targets[App.data.profile.currentPlan] || 1790;
+    let trained = 0, plannedStrength = 0, calories = [], sleep = [], apple = 0, water = [], energies = [];
+    logs.forEach(d => {
+      const exp = WeeklyPlanHelper.getExpected(d.dow);
+      if(WeeklyPlanHelper.isStrength(exp.type)) plannedStrength++;
+      if(d.log){
+        if(d.log.training && d.log.training.didTrain) trained++;
+        if(d.log.nutrition){
+          if(d.log.nutrition.calories != null) calories.push(d.log.nutrition.calories);
+          if(d.log.nutrition.appleJuice === true) apple++;
+          if(d.log.nutrition.water != null) water.push(d.log.nutrition.water);
+        }
+        if(d.log.status){
+          if(d.log.status.sleep != null) sleep.push(d.log.status.sleep);
+          if(d.log.status.energy != null) energies.push(d.log.status.energy);
+        }
+      }
+    });
+    const totalPlanned = logs.filter(d => {
+      const exp = WeeklyPlanHelper.getExpected(d.dow);
+      return exp.type !== 'rest';
+    }).length;
+    const avg = arr => arr.length ? Math.round(arr.reduce((a,b) => a+b, 0) / arr.length) : null;
+    const avgCal = avg(calories), avgSleep = avg(sleep), avgWater = avg(water);
+    const avgEnergy = avg(energies);
+    let trend = '→';
+    if(energies.length >= 4){
+      const half = Math.floor(energies.length / 2);
+      const firstHalf = avg(energies.slice(0, half));
+      const secondHalf = avg(energies.slice(half));
+      if(secondHalf > firstHalf) trend = '↗';
+      else if(secondHalf < firstHalf) trend = '↘';
+    }
+    const completionPct = totalPlanned ? Math.round(trained / totalPlanned * 100) : 0;
+
+    $('weekly-summary').innerHTML =
+      this.metric('本周训练', trained + '/' + totalPlanned, '完成度 ' + completionPct + '%',
+        '<div class="pbar" style="margin-top:8px"><div class="pb-fill" style="width:' + completionPct + '%"></div></div>', completionPct >= 60 ? 'green' : '') +
+      this.metric('平均热量', avgCal != null ? avgCal + ' kcal' : '—', avgCal != null ? '目标 ' + target + ' · ' + (avgCal < target ? '低 ' + (target-avgCal) : '高 ' + (avgCal-target)) : '暂无数据', '', avgCal != null && Math.abs(avgCal - target) <= 100 ? 'green' : '') +
+      this.metric('平均睡眠', avgSleep != null ? avgSleep + 'h' : '—', avgSleep != null ? (avgSleep >= 7 ? '充足' : avgSleep >= 6 ? '偏少' : '不足') : '暂无数据', '', avgSleep != null && avgSleep >= 7 ? 'green' : '') +
+      this.metric('苹果汁次数', apple + ' 次', apple === 0 ? '本周未喝，优秀' : '建议换茉莉花茶', '', apple === 0 ? 'green' : '') +
+      this.metric('平均饮水', avgWater != null ? avgWater + 'ml' : '—', avgWater != null ? (avgWater >= 1500 ? '达标' : '不足 1500ml') : '暂无数据', '', avgWater != null && avgWater >= 1500 ? 'green' : '') +
+      this.metric('精力趋势', trend, avgEnergy != null ? '平均 ' + avgEnergy + '/5' : '暂无数据', '', '');
+  },
+
+  metric(label, value, sub, extra, colorClass){
+    return '<div class="dash-metric"><div class="label">' + label + '</div><div class="value ' + (colorClass || '') + '">' + value + '</div><div class="sub">' + sub + '</div>' + (extra || '') + '</div>';
+  },
+
+  renderMonthly(){
+    const logs = this.getRecentLogs(30);
+    const target = RuleEngine.targets[App.data.profile.currentPlan] || 1790;
+    let html = '';
+
+    // Calorie chart
+    html += '<div class="chart-card"><div class="chart-title">热量趋势</div><div class="chart-sub">近 30 天 · 目标 ' + target + ' kcal</div>';
+    html += this.lineChart(logs.map(d => ({date: d.date, value: d.log && d.log.nutrition ? d.log.nutrition.calories : null})), target, '#C97B5C', 'kcal');
+    html += '</div>';
+
+    // Sleep chart
+    html += '<div class="chart-card"><div class="chart-title">睡眠趋势</div><div class="chart-sub">近 30 天 · 7 小时参考线</div>';
+    html += this.lineChart(logs.map(d => ({date: d.date, value: d.log && d.log.status ? d.log.status.sleep : null})), 7, '#2D6A4F', 'h');
+    html += '</div>';
+
+    // Heatmap
+    html += '<div class="chart-card"><div class="chart-title">训练日历</div><div class="chart-sub">近 30 天训练完成情况</div>';
+    html += this.heatmap(logs);
+    html += '</div>';
+
+    // Period timeline
+    const p = App.data.profile;
+    if(p.lastPeriodStart){
+      html += '<div class="chart-card"><div class="chart-title">经期阶段时间轴</div><div class="chart-sub">当前周期 · 上次月经 ' + p.lastPeriodStart + ' · 周期 ' + (p.cycleLength || 28) + ' 天</div>';
+      html += this.periodTimeline(p.lastPeriodStart, p.cycleLength || 28);
+      html += '</div>';
+    }
+
+    $('monthly-charts').innerHTML = html;
+  },
+
+  lineChart(data, target, color, unit){
+    const W = 640, H = 180, PAD = {top: 18, right: 16, bottom: 24, left: 38};
+    const innerW = W - PAD.left - PAD.right;
+    const innerH = H - PAD.top - PAD.bottom;
+    const values = data.map(d => d.value).filter(v => v != null && !isNaN(v));
+    if(values.length === 0) return '<div class="chart-empty">暂无数据，开始打卡后将显示趋势</div>';
+    const minV = Math.min.apply(null, values.concat([target])) * 0.85;
+    const maxV = Math.max.apply(null, values.concat([target])) * 1.1;
+    const range = Math.max(1, maxV - minV);
+    const xStep = innerW / Math.max(1, data.length - 1);
+    const yScale = v => PAD.top + innerH - ((v - minV) / range) * innerH;
+    const xScale = i => PAD.left + i * xStep;
+
+    let pathData = '', circles = '';
+    let first = true;
+    data.forEach((d, i) => {
+      if(d.value == null || isNaN(d.value)) return;
+      const x = xScale(i), y = yScale(d.value);
+      pathData += (first ? 'M' : ' L') + x.toFixed(1) + ',' + y.toFixed(1);
+      first = false;
+      circles += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.5" fill="' + color + '"/>';
+    });
+
+    const targetY = yScale(target);
+    let yTicks = '';
+    for(let i = 0; i <= 2; i++){
+      const v = minV + (range * i / 2);
+      const y = yScale(v);
+      yTicks += '<text x="' + (PAD.left - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#A0A0A0">' + Math.round(v) + '</text>';
+      yTicks += '<line x1="' + PAD.left + '" y1="' + y + '" x2="' + (PAD.left + innerW) + '" y2="' + y + '" stroke="#F0F0EA" stroke-width="1"/>';
+    }
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;max-height:200px">' +
+      yTicks +
+      '<line x1="' + PAD.left + '" y1="' + targetY + '" x2="' + (PAD.left + innerW) + '" y2="' + targetY + '" stroke="#E8E8E2" stroke-dasharray="4 4"/>' +
+      '<text x="' + (PAD.left + innerW - 2) + '" y="' + (targetY - 5) + '" text-anchor="end" font-size="10" fill="#6B7B6E">目标 ' + target + unit + '</text>' +
+      '<path d="' + pathData + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      circles +
+      '</svg>';
+  },
+
+  heatmap(logs){
+    let html = '<div class="heatmap-grid">';
+    ['日','一','二','三','四','五','六'].forEach(d => html += '<div class="heatmap-dow">' + d + '</div>');
+    const firstDow = logs[0].dow;
+    for(let i = 0; i < firstDow; i++) html += '<div class="heatmap-cell empty"></div>';
+    logs.forEach(d => {
+      let cls = 'no-data';
+      let title = d.date + '：未记录';
+      const exp = WeeklyPlanHelper.getExpected(d.dow);
+      if(d.log){
+        if(d.log.training && d.log.training.didTrain){
+          const t = d.log.training.type;
+          if(t === '上肢A') cls = 'trained-upper';
+          else if(t === '下肢B') cls = 'trained-lower';
+          else if(t === '椭圆机') cls = 'trained-ellip';
+          else cls = 'trained-ellip';
+          title = d.date + '：' + (t || '训练') + (d.log.training.duration ? ' ' + d.log.training.duration + 'min' : '');
+        } else {
+          cls = exp.type === 'rest' ? 'rest-done' : 'missed';
+          title = d.date + '：未训练（计划 ' + exp.label + '）';
+        }
+      } else if(exp.type === 'rest'){
+        cls = 'rest-planned';
+        title = d.date + '：休息日（未记录）';
+      }
+      html += '<div class="heatmap-cell ' + cls + '" title="' + title + '"></div>';
+    });
+    html += '</div>';
+    html += '<div class="heatmap-legend">' +
+      '<span><span class="sw" style="background:#C7C3E8"></span>上肢A</span>' +
+      '<span><span class="sw" style="background:#A8D2BC"></span>下肢B</span>' +
+      '<span><span class="sw" style="background:#A8C8DE"></span>椭圆机</span>' +
+      '<span><span class="sw" style="background:#D5E5DC"></span>休息日</span>' +
+      '<span><span class="sw" style="background:#F4F3EE;border:1.5px dashed #C53030"></span>漏练</span>' +
+      '<span><span class="sw" style="background:#F4F3EE"></span>无数据</span>' +
+      '</div>';
+    return html;
+  },
+
+  periodTimeline(lastPeriodStart, cycleLength){
+    const calc = PeriodCalculator.calculate(lastPeriodStart, cycleLength, todayKey());
+    const day = calc.dayOfCycle;
+    let html = '<div class="phase-bar">';
+    html += '<div class="seg ph-menstrual"></div>';
+    html += '<div class="seg ph-follicular"></div>';
+    html += '<div class="seg ph-ovulation"></div>';
+    html += '<div class="seg ph-luteal"></div>';
+    html += '</div>';
+    // Position marker
+    const pct = day ? (day / cycleLength) * 100 : 0;
+    html += '<div style="position:relative;height:0"><div style="position:absolute;left:' + Math.min(pct, 100) + '%;top:-22px;transform:translateX(-50%);font-size:11px;color:var(--warm);font-weight:600">▼ 今天<br><span style="font-size:10px;color:var(--sec);font-weight:400">第 ' + day + ' 天</span></div></div>';
+    html += '<div class="phase-legend">' +
+      '<span style="color:var(--risk)">■ 月经期 (1-5)</span>' +
+      '<span style="color:var(--accent)">■ 卵泡期 (6-14)</span>' +
+      '<span style="color:var(--warm)">■ 排卵 (15-21)</span>' +
+      '<span style="color:var(--warn)">■ 经前 (22-' + cycleLength + ')</span>' +
+      '</div>';
+    html += '<div style="margin-top:10px;font-size:12.5px;color:var(--sec)">当前阶段：<strong style="color:var(--text)">' + PeriodCalculator.label(calc.phase) + '</strong>' + (calc.isDeloadTrigger ? ' · <span style="color:var(--risk)">触发降强度</span>' : '') + '</div>';
+    return html;
+  },
+
+  saveBodyLog(){
+    const weight = $('bl-weight').value;
+    const waist = $('bl-waist').value;
+    const hip = $('bl-hip').value;
+    const date = $('bl-date').value || todayKey();
+    if(!weight && !waist && !hip){
+      alert('请至少填写一项身体数据');
+      return;
+    }
+    App.data.bodyLog[date] = {
+      weight: weight ? parseFloat(weight) : null,
+      waist: waist ? parseFloat(waist) : null,
+      hip: hip ? parseFloat(hip) : null
+    };
+    Storage.save(App.data);
+    $('bl-weight').value = ''; $('bl-waist').value = ''; $('bl-hip').value = '';
+    this.renderBodyLog();
+  },
+
+  renderBodyLog(){
+    const entries = Object.keys(App.data.bodyLog).sort().reverse();
+    const el = $('body-log-list');
+    if(entries.length === 0){
+      el.innerHTML = '<div style="font-size:12.5px;color:var(--mut);padding:8px 0">尚无身体记录。建议每 2 周测一次腰围臀围，月经后第 3–5 天早晨称体重。</div>';
+      return;
+    }
+    let html = '<div style="border-top:1px solid var(--border);padding-top:10px"><div style="font-size:12px;color:var(--sec);margin-bottom:8px;letter-spacing:0.04em">历史记录</div>';
+    entries.slice(0, 8).forEach(date => {
+      const e = App.data.bodyLog[date];
+      const parts = [];
+      if(e.weight != null) parts.push('体重 ' + e.weight + 'kg');
+      if(e.waist != null) parts.push('腰围 ' + e.waist + 'cm');
+      if(e.hip != null) parts.push('臀围 ' + e.hip + 'cm');
+      html += '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--sec)">' + date + '</span><span style="color:var(--text)">' + parts.join(' · ') + '</span></div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+  }
+};
+
+/* ============ 7. Onboarding ============ */
+const Onboarding = {
+  init(){
+    // Pre-fill date with 2 weeks ago as a sensible default
+    const d = new Date();
+    d.setDate(d.getDate() - 14);
+    $('ob-period').value = formatDate(d);
+
+    // Plan toggle
+    $('ob-plan').querySelectorAll('.toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('ob-plan').querySelectorAll('.toggle').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    $('ob-save').addEventListener('click', () => this.save());
+  },
+
+  show(){
+    // Pre-fill with current values if re-onboarding
+    const p = App.data.profile;
+    $('ob-plan').querySelectorAll('.toggle').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === p.currentPlan);
+    });
+    if(p.lastPeriodStart) $('ob-period').value = p.lastPeriodStart;
+    if(p.weight) $('ob-weight').value = p.weight;
+    $('onboarding-modal').classList.add('show');
+  },
+
+  hide(){
+    $('onboarding-modal').classList.remove('show');
+  },
+
+  save(){
+    const plan = $('ob-plan').querySelector('.toggle.active');
+    const period = $('ob-period').value;
+    const weight = $('ob-weight').value;
+    if(!period){
+      alert('请填写上次月经开始日期');
+      return;
+    }
+    App.data.profile.currentPlan = plan ? plan.dataset.val : 'maingaining';
+    App.data.profile.lastPeriodStart = period;
+    if(weight) App.data.profile.weight = parseFloat(weight);
+    App.data.profile.onboarded = true;
+    Storage.save(App.data);
+    this.hide();
+    CheckInForm.init();
+    DashboardRenderer.render();
+  }
+};
+
+/* ============ 8. TabSwitcher ============ */
+const TabSwitcher = {
+  init(){
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.switch(btn.dataset.tab));
+    });
+  },
+  switch(name){
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    const target = $('tab-' + name);
+    if(target) target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+};
+
+/* ============ 9. ManualRenderer (week grid + volume chart) ============ */
+const ManualRenderer = {
+  init(){
+    this.renderWeekGrid();
+    this.renderVolumeChart();
+  },
+
+  renderWeekGrid(){
+    const grid = $('manual-week-grid');
+    if(!grid) return;
+    const todayDow = new Date().getDay();
+    const days = [
+      {dow:1, label:'周一', type:'upperA', title:'上肢A', sub:'+椭圆 10–15min', cls:'dc-upper'},
+      {dow:2, label:'周二', type:'lowerB', title:'下肢B', sub:'+椭圆 10–15min', cls:'dc-lower'},
+      {dow:3, label:'周三', type:'rest', title:'休息', sub:'睡前例行', cls:'dc-rest'},
+      {dow:4, label:'周四', type:'upperA', title:'上肢A', sub:'+椭圆 10–15min', cls:'dc-upper'},
+      {dow:5, label:'周五', type:'lowerB', title:'下肢B', sub:'+椭圆 10–15min', cls:'dc-lower'},
+      {dow:6, label:'周六', type:'elliptical', title:'椭圆机', sub:'独立 25–30min', cls:'dc-ellip'},
+      {dow:0, label:'周日', type:'rest', title:'休息', sub:'睡前例行', cls:'dc-rest'}
+    ];
+    let html = '';
+    days.forEach(d => {
+      const todayCls = d.dow === todayDow ? ' today' : '';
+      html += '<div class="day-cell ' + d.cls + todayCls + '"><div class="dl">' + d.label + (d.dow === todayDow ? ' · 今天' : '') + '</div><div class="dt">' + d.title + '</div><div class="ds">' + d.sub + '</div></div>';
+    });
+    grid.innerHTML = html;
+  },
+
+  renderVolumeChart(){
+    const el = $('report-volume-chart');
+    if(!el) return;
+    // 周训练容量：力量min + 有氧min / 按日分布
+    const data = [
+      {label:'一', strength:35, cardio:12},
+      {label:'二', strength:35, cardio:12},
+      {label:'三', strength:0, cardio:0},
+      {label:'四', strength:35, cardio:12},
+      {label:'五', strength:35, cardio:12},
+      {label:'六', strength:0, cardio:28},
+      {label:'日', strength:0, cardio:0}
+    ];
+    const W = 640, H = 200, PAD = {top: 20, right: 20, bottom: 30, left: 40};
+    const innerW = W - PAD.left - PAD.right;
+    const innerH = H - PAD.top - PAD.bottom;
+    const maxV = 60;
+    const barW = innerW / data.length * 0.55;
+    const xStep = innerW / data.length;
+    const yScale = v => PAD.top + innerH - (v / maxV) * innerH;
+
+    let html = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;max-height:220px">';
+    // Y grid + ticks
+    for(let i = 0; i <= 3; i++){
+      const v = (maxV / 3) * i;
+      const y = yScale(v);
+      html += '<line x1="' + PAD.left + '" y1="' + y + '" x2="' + (PAD.left + innerW) + '" y2="' + y + '" stroke="#F0F0EA" stroke-width="1"/>';
+      html += '<text x="' + (PAD.left - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#A0A0A0">' + v + 'min</text>';
+    }
+    // Bars
+    data.forEach((d, i) => {
+      const cx = PAD.left + xStep * i + xStep / 2;
+      const total = d.strength + d.cardio;
+      if(total > 0){
+        let yBase = PAD.top + innerH;
+        if(d.strength > 0){
+          const y = yScale(d.strength);
+          html += '<rect x="' + (cx - barW/2) + '" y="' + y + '" width="' + barW + '" height="' + (yBase - y) + '" fill="#2D6A4F" rx="2"/>';
+          yBase = y;
+        }
+        if(d.cardio > 0){
+          const y = yScale(total);
+          html += '<rect x="' + (cx - barW/2) + '" y="' + y + '" width="' + barW + '" height="' + (yBase - y) + '" fill="#C97B5C" rx="2"/>';
+        }
+      }
+      html += '<text x="' + cx + '" y="' + (PAD.top + innerH + 18) + '" text-anchor="middle" font-size="11" fill="#6B7B6E">' + d.label + '</text>';
+    });
+    // Legend
+    html += '<rect x="' + (PAD.left + 8) + '" y="6" width="10" height="10" fill="#2D6A4F" rx="2"/>';
+    html += '<text x="' + (PAD.left + 22) + '" y="15" font-size="11" fill="#6B7B6E">力量训练</text>';
+    html += '<rect x="' + (PAD.left + 92) + '" y="6" width="10" height="10" fill="#C97B5C" rx="2"/>';
+    html += '<text x="' + (PAD.left + 106) + '" y="15" font-size="11" fill="#6B7B6E">椭圆机有氧</text>';
+    html += '</svg>';
+    html += '<div style="font-size:12px;color:var(--sec);margin-top:10px;line-height:1.6">周总量：力量 140min + 有氧 76min · 平均每天 ~31min。RPE 5–6 为主，腿脚友好。</div>';
+    el.innerHTML = html;
+  }
+};
+
+/* ============ App init ============ */
+const App = {
+  data: null,
+
+  init(){
+    this.data = Storage.load();
+
+    TabSwitcher.init();
+    Onboarding.init();
+    ManualRenderer.init();
+    CheckInForm.init();
+    DashboardRenderer.init();
+
+    // Top-right buttons
+    $('btn-export').addEventListener('click', () => {
+      Storage.export(this.data);
+    });
+    $('btn-reonboard').addEventListener('click', () => Onboarding.show());
+
+    // Show onboarding on first visit
+    if(!this.data.profile.onboarded){
+      setTimeout(() => Onboarding.show(), 200);
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
